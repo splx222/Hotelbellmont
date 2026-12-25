@@ -28,7 +28,7 @@ export const LOAD = { ms: 4, shut: 11, wait: 24, /* shut: in a closed cabin; wai
 
 // ---------------- sound (F5): how loud, how far, and what each floor sounds like when nothing happens ----------------
 export const SOUND = {
-  step: 1, device: 0.6, loop: 1, farVol: 0.8, reach: 17, loops: 12, far: [9, 28], // seconds between two sounds of life
+  step: 1, device: 0.6, loop: 1, farVol: 0.8, reach: 17, loops: 12, far: [3, 9.4], // seconds between two sounds of life
   echoes: ['corridor', 'tile', 'small', 'elevator', 'lab', 'room', 'outdoor'], wet: { corridor: 0.42, tile: 0.55, small: 0.4, elevator: 0.4, lab: 0.75, room: 0.3, outdoor: 0.12 },
   beds: { f1: { roomtone: 0.05, ventilation: 0.02 }, f2: { roomtone: 0.05, ventilation: 0.03 }, f3: { amb_corridor: 0.05, ventilation: 0.022 }, f4: { amb_corridor: 0.06, ventilation: 0.022 }, f5: { amb_hospital: 0.045, hum: 0.012 }, f6: { amb_cinema: 0.05 }, f7: { amb_corridor: 0.026 }, f8: { lap: 0.075, amb_pool: 0.035 }, f9: { machine: 0.026, amb_technical: 0.024, ventilation: 0.026 }, f10: { ventilation: 0.036, amb_service: 0.05 }, f11: { deep: 0.07 }, f0: { amb_zero: 0.042 }, out: { rain: 0.12, wind: 0.09, sea: 0.09 }, lift: { roomtone: 0.03 } },
   dread: [0, 0.03, 0.045, 0.06, 0.07, 0.085, 0.1], grimOften: [0, 0.16, 0.26, 0.34, 0.4, 0.48, 0.5], grim: ['far_groan', 'far_groan', 'far_scream', 'guest_scratch', 'whisper_1', 'far_door', 'settle', 'dragFar'], // by chapter: a hum below everything, and how often the far sound is none a hotel makes
@@ -37,7 +37,7 @@ export const SOUND = {
 };
 
 // noises nobody makes (creatures/noises.js): seconds between two of them by chapter; after `lull` of them a long nothing; `apart` others before one comes again
-export const NOISES = { every: [[60, 90], [24, 50], [15, 36], [11, 28], [10, 25], [9, 23], [8, 21]], lull: 7, nothing: [42, 66], apart: 9, floors: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9', 'f10', 'f11'] };
+export const NOISES = { every: [[18, 27], [7, 15], [4.4, 10.4], [3.2, 8.3], [3, 7.5], [2.8, 6.9], [2.5, 6.3]], lull: 12, nothing: [18, 30], apart: 13, /* three times as often as before (the owner, 25 Dec 2026) */ floors: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9', 'f10', 'f11'] };
 
 // ---------------- Daniel (C6, C7): body, light, noise ----------------
 export const BODY = {
@@ -58,7 +58,7 @@ export const LOUD = [[/washing|pump|main lever|projector|generator|cistern|showe
 // din: all of it together, 0 to 1. Each noise adds gain * (r / 14) ** 1.6 (more when it is not a step), and it fades by itself
 export const DIN = { full: 14, gain: 0.16, deed: 2.2, fade: 0.16, high: 10.2, calm: 7.5 }; // high, calm: m at which the meter turns red, and white again
 // what the Guest makes of it (creatures/mind.js, heed): under `quiet` its clocks go slower, over `loud` up to so many times faster; over `near` it comes over; `hunt`: s of real din until it comes down to him
-export const HEED = { quiet: 0.13, slow: 0.35, loud: 0.38, fast: 3.2, near: 0.62, again: 28, din: 0.8, hunt: 5, every: 80, listen: [3.4, 5], hears: 3.2 };
+export const HEED = { quiet: 0.13, slow: 0.35, loud: 0.38, fast: 3.2, near: 0.62, again: 28, din: 0.8, hunt: 5, every: 80, listen: [3.4, 5], hears: 3.2, over: 6, patience: [9, 16], gone: [120, 220] }; // over: m, that near over him it stops and listens; patience: s of quiet until it gives up; gone: s it then stays far away
 export const NOISE = { crouch: 1.5, carpet: 3, tile: 5, runCarpet: 9, run: 14, door: 8, handle: 6, thing: 5, take: 3.5, seat: 4, paper: 2.5, folder: 3, lamp: 2, slowDoor: 2, battery: 5, drop: 12, push: 10, wade: 8, shut: 0.5, wall: 1 / 3 };
 export const HANDS = { hold: 0.35, slowDoor: 2.4, grille: 6, push: 2.6, wedge: 1.5, throwSpeed: 9, keepNoises: 24 };
 
@@ -76,20 +76,20 @@ export const MIND = {
   floors: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f9', 'f10'], from: 2, // where the Guest may be by itself, and from which chapter
   away: [70, 170], climb: 1.1, settle: 12, follow: 1.6, // s of real quiet after a contact; m/s up a shaft, s to find its way on another floor
   signs: [18, 55], falses: [40, 100], near: [3, 10],     // s between two true signs, between two false ones; how far from him it keeps
-  see: { glimpse: 0.2, lost: 17, every: [45, 105], first: [25, 60], far: [8.5, 16], keep: 6, look: 0.7, freeze: 4, wait: 45, close: 5, slow: 0.6, retreat: 11 },
-  meet: { every: [480, 900], first: [260, 480], ring: 4, near: 6, wait: 14 },
+  see: { glimpse: 0.2, lost: 17, every: [200, 440], first: [120, 260], far: [8.5, 16], keep: 6, look: 0.7, freeze: 4, wait: 45, close: 5, slow: 0.6, retreat: 11 },
+  meet: { every: [900, 1700], first: [360, 700], ring: 4, near: 6, wait: 14, first_: 300 }, // first_: s that the small frights stand back for a meeting that is due
   weight: { down: 20, block: 15, voice: 25, stand: 20, traces: 15 }, // C5.2; the attack has its own conditions
   danger: { every: [2400, 3900], first: [500, 1500], anger: 100, lit: 4, claim: 3, ran: 4, warn: [0.95, 0.75, 0.6, 0.2], most: 20, still: 1.6, reach: 1.15, lost: 4, search: 15, speed: 7.5 },
   // he looks at it, or towards it (off, radians), for so long: it comes (creatures/rush.js). away + still: his eyes off it for that long, and it goes over him; mercy: s until the next
   rush: { off: 0.5, far: 19, stare: { 2: 0.42, stand: 0.6, down: 0.9, block: 1.7, 'E-CRAWL': 0.5 }, speed: 19, gain: 95, reach: 1.35, away: 1.05, still: 0.2, mercy: 65, gone: 0.42, over: 0.4 },
-  fright: { first: [40, 80], every: [75, 155], lunge: 0.65, jump: [65, 145], odds: 0.42, rest: 60, again: 300, nick: 0.4 }, // s between two frights (creatures/frights.js); how often a meeting ends with it in his face; jump: s between those that wait for what he does, odds: how often one then comes; rest: s of peace after any scare, whichever it was; again: s until the same room may have a second one (the owner, 25 Dec 2026: sometimes there were three in one room)
+  fright: { first: [160, 320], every: [420, 840], lunge: 0.65, jump: [650, 1300], odds: 0.36, rest: 240, again: 300, nick: 0.4 }, // s between two frights (creatures/frights.js); how often a meeting ends with it in his face; jump: s between those that wait for what he does, odds: how often one then comes; rest: s of peace after any scare, whichever it was; again: s until the same room may have a second one (the owner, 25 Dec 2026: sometimes there were three in one room)
   after: { wound: 0.6, lost: 0.25 },                      // what an attack costs; the rest: he wakes somewhere else
   up: { over: 300, much: 0.12, last: 60, few: 0.03, line: 12, near: 6, dark: 0.8, quiet: 120 }, // E-UP
   crawl: { most: 3, every: 900, behind: [5, 9], walk: [4, 6.5], flash: 0.13 },                    // E-CRAWL
   calls: { answer: 20, deaf: 3, quiet: 6, harmless: 0.25 },                                     // D3.4: he comes, or he never answers
   listener: { every: 1100, crawl: 1.25, sit: [1.8, 2.6], breath: [6, 14], touch: 1.4, lines: 1 },
-  duty: { every: 600, pace: 2.4, near: 0.8, ear: 1.1, wait: 70, guest: 60 },
-  maid: { every: 500, first: 90, near: [7, 24], wait: 210, warn: 0.22, lamp: 0.85, touch: 2.1, run: 8, speed: 8.5, reach: 1.05, most: 9, wound: 0.35 }, // the Maid (creatures/maid.js): s until she stands somewhere again; how far from him; light on her: after `warn` s she stops crying, after `lamp` she comes
+  duty: { every: 1400, pace: 2.4, near: 0.8, ear: 1.1, wait: 70, guest: 60 },
+  maid: { every: 2000, first: 360, near: [7, 24], wait: 210, warn: 0.22, lamp: 0.85, touch: 2.1, run: 8, speed: 8.5, reach: 1.05, most: 9, wound: 0.35 }, // the Maid (creatures/maid.js): s until she stands somewhere again; how far from him; light on her: after `warn` s she stops crying, after `lamp` she comes
   mother: { drift: 0.5, near: 1.9, stare: 0.8, still: 3, apart: [5, 12], touch: 0.95, lines: 4, every: 45 },
 };
 // the man in 412 and the chase of 6.7 (creatures/chase.js): metres, metres a second, seconds

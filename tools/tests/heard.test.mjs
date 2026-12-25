@@ -26,6 +26,11 @@ test('loud: it comes nearer, soon there is a sign; and after some seconds of din
 test('it stops above him and listens: who stands still is not found', () => {
   const w = at(-4, -2, -Math.PI / 2), M = w.M, A = run(w, 'шум', heard(M), 30); assert.ok(A.result); const l = M.log.find((q) => q.what === 'услышало'); assert.equal(l.out, 'ушло'); assert.equal(M.out, null); assert.equal(w.D.body.wound, 0);
 });
+test('it is over him and he keeps quiet: after a while it goes somewhere else; if he makes noise, it does not', () => {
+  const under = (din) => { const w = at(-4, -2, -Math.PI / 2), M = w.M; M.moving = null; M.settle(w.P.pos, 'f3'); M.first = false; M.state = 1; M.huntAt = M.t; M.calledAt = M.t; M.due = { sign: M.t + 900, see: M.t + 900, meet: M.t + 900, fright: M.t + 900, jump: M.t + 900, roam: 0 }; let t = 0, went = null; for (; t < 40; t += w.dt) { w.D.noise.din = din; w.tick(); if (went == null && M.used['ушёл']) went = t; } return { w, M, went }; };
+  const { w, M, went } = under(0); assert.ok(went >= HEED.patience[0] - 1 && went <= HEED.patience[1] + 2, 'after ' + went); assert.equal(M.state, 0); assert.ok(M.until - M.t > 60, 'for minutes'); assert.ok(M.flat(M.p) > HEED.over, 'it is ' + M.flat(M.p).toFixed(1) + ' m off'); assert.equal(M.used['ушёл'], 1); assert.ok(M.log.some((q) => q.what === 'ушло само')); assert.equal(w.D.body.wound, 0);
+  assert.equal(under(0.3).went, null, 'he is not quiet'); const l = under(0); for (let i = 0; i < 90 / l.w.dt && l.M.t < l.M.until; i++) { l.w.D.noise.din = 1; l.w.tick(); } assert.ok(l.M.until - l.M.t < 1, 'noise brings it back');
+});
 test('who makes a noise under it is found, and a shut door or a still moment can still save him', () => {
   const w = at(-4, -2, -Math.PI / 2), M = w.M; run(w, 'шум', heard(M), 40, () => w.D.noise.make(6)); const l = M.log.find((q) => q.what === 'услышало'); assert.equal(l.out, 'нашло'); assert.ok(M.log.some((q) => q.what === 'бросок на взгляд' && q.why === 'шум')); assert.equal(M.out, null); assert.equal(w.P.moveLocked, false);
 });
@@ -38,7 +43,7 @@ test('dark, there, dark, gone: seen from under it while he walks, the lamps are 
 });
 test('after any scare there is peace, and a room that had one has no second for five minutes', () => {
   const w = at(-16.5, 8.5), M = w.M; M.settle(w.P.pos, 'f3'); M.first = false; M.state = 1; delete M.think; M.inRoom = 'f3/324'; assert.ok(M.rested && !M.spent); M.shock(); assert.ok(!M.rested && M.spent); let n = 0; const s = M.scare.bind(M); M.scare = (...a) => { n++; return s(...a); };
-  for (let t = 0; t < 200; t += 1) { M.due.fright = M.due.see = M.due.meet = M.due.jump = 0; w.D.noise.din = 0; w.tick(); M.t += 1; w.X.t += 1; } assert.equal(n, 0, 'not in this room'); assert.ok(M.rested); assert.notEqual(M.act?.id, '2'); M.t += 120; assert.ok(!M.spent, 'after five minutes it may again'); const q = JSON.parse(JSON.stringify(M.snapshot())); assert.ok(q.shocks['f3/324'] > 0);
+  for (let t = 0; t < 250; t += 1) { M.due.fright = M.due.see = M.due.meet = M.due.jump = 0; w.D.noise.din = 0; w.tick(); M.t += 1; w.X.t += 1; } assert.equal(n, 0, 'not in this room'); assert.ok(M.rested); assert.notEqual(M.act?.id, '2'); M.t += 120; assert.ok(!M.spent, 'after five minutes it may again'); const q = JSON.parse(JSON.stringify(M.snapshot())); assert.ok(q.shocks['f3/324'] > 0);
 });
 test('the seventh floor: the spare keys of the desk do not fit and he is told so; the key 713 does, also after loading', async () => {
   const { game } = await import('./headless.mjs'), G = game('f1', 1, { free: false }), D = G.me, l = G.hotel.lifts.P, s = l.stops.find((q) => q.n === 7), said = []; D.say = (t) => said.push(t); for (const k of ['lower', 'main']) D.facts.add(k); D.taken.add('keys-desk'); assert.equal(D.lift(l, s), false); assert.match(said.at(-1), /не подходят/); assert.ok(D.goals().some((g) => g.id === 'other' && !g.done) && !D.goals().some((g) => g.id === 'desk')); assert.ok(!D.lies('keys-seven'));

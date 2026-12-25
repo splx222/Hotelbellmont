@@ -76,9 +76,9 @@ export class Noises {
   // may there be one now?
   free() { const M = this.M, X = M.X, c = X.cell; return !!c && X.chapter >= 1 && M.S.did('1.4') && N.floors.includes(M.H.area) && !c.room.safe && !M.H.riding && !M.act && !X.others?.act && M.quiet() && !M.scenes() && M.t - (M.frightAt ?? -99) > 7; }
   update(dt) {
-    if ((this.wait -= dt) > 0) return; this.wait = 0.25; const M = this.M, ch = Math.min(M.X.chapter, N.every.length - 1); this.at ??= M.t + M.roll(...N.every[ch]); if (M.t < this.at) return; if (!this.free()) { this.at = Math.max(this.at, M.t + 2.5); return; }
+    if ((this.wait -= dt) > 0) return; this.wait = 0.25; const M = this.M, ch = Math.min(M.X.chapter, N.every.length - 1); this.at ??= M.t + M.roll(...N.every[ch]); if (M.t < this.at) return; if (!this.free()) { this.at = Math.max(this.at, M.t + 0.8); return; }
     const l = Object.entries(LIST).filter(([k, q]) => q.from <= M.X.chapter && !this.last.includes(k)); let s = null; for (let i = 0; i < 6 && !s; i++) { let r = M.roll(0, l.reduce((a, q) => a + q[1].w, 0)); const e = l.find(([, q]) => (r -= q.w) <= 0) ?? l[0]; if (e && e[1].ok(M)) s = e; else if (e) l.splice(l.indexOf(e), 1); if (!l.length) break; }
-    if (!s) { this.at = M.t + 3; return; } s[1].go(M); this.n++; this.last.push(s[0]); if (this.last.length > N.apart) this.last.shift(); this.log.push(s[0]); if (this.log.length > 60) this.log.shift();
+    if (!s) { this.at = M.t + 1; return; } s[1].go(M); this.n++; this.last.push(s[0]); if (this.last.length > N.apart) this.last.shift(); this.log.push(s[0]); if (this.log.length > 60) this.log.shift();
     this.at = M.t + (this.n % N.lull === 0 ? M.roll(...N.nothing) : M.roll(...N.every[ch]));
   }
 }

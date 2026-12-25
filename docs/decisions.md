@@ -623,3 +623,19 @@ New test `tools/tests/items.test.mjs`: a player with the real keys tries every l
 - **Thomas's office** (`f01.js`, admin3): the desk is a little narrower. The gap beside it was 61 cm, and one could get stuck there.
 - In the two-hour test one attack is enough now, no longer two: scares are rarer, and G2 (7C) asks for "one or two dangers".
 - **Nine evenings in nine orders of the floors** (`stress.mjs seeds 1-9`), story on, real keys: all reach the old lift. When the Guest carries the bot off while it reaches for something, it now walks back and goes on. Once, before that, the passenger lift did not start from floor 6 to 8 after its button was pressed; it never came back in some sixteen runs. The bot presses again now and says what held him (`SHOW=1`).
+
+## 25 December 2026, his next wish: scares half as often, noises three times as often, quiet sends it away
+
+Counted in four simulated evenings of about two hours, before and after (`tools/tests/night.test.mjs` prints both and keeps them in bounds).
+
+- **Scares** (`tuning.js`, MIND). Before 62 to 74 an evening. Frights every 200 to 410 s (75 to 155), those that answer to what he does every 170 to 360 s (65 to 145), two minutes of peace after any scare (one). Glimpses and the Maid come about half as often, too, meetings and the Duty a third less often (at half, some evenings had no meeting at all). Not changed: the rush when he looks at it, the few dangers of C5.3, the scenes.
+- **Noises** (`tuning.js`, NOISES, and SOUND.far for the life far off). Before 210 to 248 an evening. A third of the time between two; the long nothing comes after twelve instead of seven; thirteen others before one is repeated.
+- **Quiet** (`creatures/mind.js`, heed; `creatures/leaving.js`). Within 6 m over him it now stops and listens. Is he quiet for 9 to 16 s (standing or crouching, nothing opened), it gives up: a joint, its steps go off over the ceiling, and for two to four minutes it is far away and does nothing. The same after it came because of his noise and found nothing. Noise brings it back sooner. He writes it down: «Стоит надо мной и слушает. Если не шуметь, уходит.» `[ДОБАВЛЕНО]`
+
+## 25 December 2026, once more: scares half as often again
+
+Four simulated evenings: 15 to 18 scares each, before 33 to 38, and 62 to 74 before his two wishes. This replaces the numbers of the section above.
+
+- `tuning.js`, MIND: frights every 420 to 840 s, those that answer to what he does every 650 to 1300 s, four minutes of peace after any scare. Glimpses, the Duty and the Maid are rarer, too.
+- **A bug that made them too frequent:** after a scare the clock for the next one kept the 20 s it had been given at its start, so only the peace after a scare held it back (`mind.js`, scare).
+- **Meetings come first** (`mind.js`, meeting). When one is due, the small frights wait up to five minutes for it. Otherwise they always came before it and some evenings had none. Now three or four an evening.
