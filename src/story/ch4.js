@@ -1,0 +1,56 @@
+// Chapter 4 (E5): the pool. This floor belongs to the Mother: the water shows where she is, the eyes show where she isn't (D7).
+// There are two of her in every meeting: one that only the water has, and one that only stands before his own eyes.
+import { V, E, N, W, beside } from './bits.js';
+import { SHOWN, REAL } from '../world/reflect.js';
+import { tape } from './ch3.js';
+
+const Y = -45.5, LOW = -46.9, DECK = -45.95, SURF = Y - 0.06, pool = (S) => S.in('f8/pool');
+export const POOL = { y: Y, low: LOW, deck: DECK }, wet = (p) => p.x > -9.9 && p.x < 11 && p.z > 11 && p.z < 26.9, floorAt = (x, z) => (x > -5 && x < 11 && z > 11 && z < 23 ? LOW : DECK);
+// how far he is from the water's edge (0: he stands in it)
+export const shore = (S) => { const p = S.P.pos; return wet(p) ? 0 : Math.hypot(Math.max(-9.9 - p.x, 0, p.x - 11), Math.max(11 - p.z, 0, p.z - 26.9)); };
+const water = (S, x, z, off = 0.6, far = 24) => S.X.looks(x, SURF + 0.02, z, off, far), split = (p, e) => V(p.x + (e.x - p.x) * 0.45, SURF, p.z + (e.z - p.z) * 0.45); // where on the surface he sees her
+export const mother = (S, layer, x, z, yaw, pose = 'stand') => S.cast.shape('mother', ['f8/pool'], { layer }).pose(pose, { x, y: floorAt(x, z), z, yaw }), hum = (S, m) => S.play(S.did('4.4') ? 'motherHumAll' : 'motherHum', { pos: V(m.pos.x, Y + 1, m.pos.z), vol: 0.5, loop: true, fade: 1.5 }) ?? S.play('childHum', { pos: V(m.pos.x, Y + 1, m.pos.z), vol: 0.45, rate: 0.72, loop: true, fade: 1.5 });
+const goTo = (m, x, z, speed) => { m.pos.set(x, floorAt(x, z), z); if (m.body?.go) m.body.go(V(x, floorAt(x, z), z), speed); };
+const her = (m) => ({ from: () => V(m.pos.x, Y + 1.2, m.pos.z), via: 'person', vol: 0.9 });
+export const CH4 = [
+  // she has come down to help, and waits at the edge of the water. She doesn't go in with him
+  { id: '4.1 meet', type: 'context', talks: false, until: '4.1', after: ['2.1'], when: (S) => S.area === 'f8', *play() { yield 1; } },
+  // the old music out of the loudspeakers, as long as he is on this floor
+  { id: '4.1 music', type: 'context', talks: false, again: true, after: ['4.1 meet'], when: (S) => S.area === 'f8' && !S.v.silent, *play(r, S) { r.m = S.play('music_pool', { pos: V(12, Y + 2.6, 7.3), vol: 0.34, loop: true, fade: 2.5, lp: 2300, ref: 5 }); yield () => S.area !== 'f8' || !!S.v.silent; }, stop(r) { r.m?.stop?.(1.2); } },
+  // steps in the water, and nobody can say where they are
+  { id: '4.1 steps', type: 'context', talks: false, until: '5.1', after: ['4.3'], when: (S) => pool(S) && shore(S) < 1.5 && !S.now, *play(r, S) { yield 5; const p = S.P.pos, f = S.P.forward; S.play('water_other_steps', { pos: V(p.x - f.z * 5 - f.x * 3, Y + 0.6, p.z + f.x * 5 - f.z * 3), vol: 0.55, ref: 3, echo: 0.6 }); S.X.sign(true); yield 6.5; } },
+  // ---------------- 4.1 ----------------
+  { id: '4.1', after: ['2.1'], leave: (S) => S.v.f41 && S.area !== 'f8', when: (S) => pool(S) && S.has('main'), *play(r, S) {
+    S.v.f41 = 1; yield 1; const Sa = S.cast.get('sara'); yield* r.say('4.1-01'); yield* r.say('4.1-02'); yield* r.until(() => shore(S) < 3.2, 25); Sa?.look(V(S.P.pos.x, SURF, S.P.pos.z + 3)); yield* r.talk('4.1-03', '4.1-04', '4.1-05'); Sa?.look(null); yield 2.5; yield* r.talk('4.1-06', '4.1-07', ['4.1-08', { gap: 0.9 }], '4.1-09', '4.1-10', ['4.1-11', { gap: 2 }], ['4.1-12', { gap: 0.5 }]); S.play('radio_lost', { vol: 0.22 }); yield 1.2; Sa?.look(() => S.P.eyePos); yield* r.talk('4.1-13', ['4.1-14', { gap: 1.2 }], ['4.1-15', { gap: 1.2 }], '4.1-16'); Sa?.look(null);
+  } },
+  // ---------------- 4.2: somebody whom only the water has ----------------
+  { id: '4.2', after: ['4.1'], gap: 5, leave: (S) => S.v.f42 && S.area !== 'f8', when: (S) => pool(S) && shore(S) < 3.5, *play(r, S) {
+    S.v.f42 = 1; r.hush(); const p = S.P.pos, north = p.z < 17, at = { x: Math.min(8, Math.max(-3, p.x + 1)), z: north ? 24.6 : 12.4 }, M = (r.m = mother(S, SHOWN, at.x, at.z, north ? N : 0)); let t = 0; const seen = yield* r.until((dt) => { const q = split(M.pos, S.P.eyePos); t = water(S, q.x, q.z, 0.5) || S.X.looks(M.pos.x, Y + 1.4, M.pos.z, 0.35, 24) ? t + dt : t; return t > 1.6; }, 60); if (!seen) return; r.aloud(); S.X.sign(true); const Sa = beside(S) ? S.cast.get('sara') : null; yield* r.say('4.2-01', { gap: 0.6 }); yield* r.say('4.2-02'); yield* r.say('4.2-03', { gap: 0.8 }); Sa?.turn({ x: M.pos.x, z: M.pos.z }).look(() => V(M.pos.x, SURF, M.pos.z)); yield 1.6; yield* r.say('4.2-04', { gap: 1 });
+    const q = { x: p.x + 0.4, z: north ? Math.max(12.4, p.z + 2.2) : Math.min(22, p.z - 2.2) }; goTo(M, q.x, q.z, 1.5); yield 3.4; yield* r.say('4.2-05', { gap: 1.2 }); const yaw = S.P.yaw; yield* r.say('4.2-06', { gap: 0.3 }); S.X.field.saw('mother', 'water'); yield* r.until(() => Math.abs(Math.atan2(Math.sin(S.P.yaw - yaw), Math.cos(S.P.yaw - yaw))) > 1.2, 7); M.hide(); Sa?.look(null); yield 1;
+  }, stop(r, S) { S.cast.unshape(r.m); } },
+  // ---------------- 4.3 ----------------
+  { id: '4.3', after: ['4.2'], gap: 9, leave: (S) => S.v.f43 && S.area !== 'f8', when: (S) => pool(S) && shore(S) < 4, *play(r, S) {
+    S.v.f43 = 1; S.v.silent = 1; r.hush(); const p = S.P.pos, at = { x: Math.min(7.5, Math.max(-2, p.x)), z: p.z < 17 ? 19.6 : 13.6 }, side = at.x > 2.5 ? -1 : 1, F = (r.f = mother(S, REAL, at.x, at.z, Math.atan2(p.x - at.x, p.z - at.z) + 2.2, 'turn')), T = (r.two = mother(S, SHOWN, at.x + side * 6, at.z + (p.z < 17 ? 1.5 : -1.5), 0)); r.h = hum(S, T); S.X.field.saw('mother', 'child');
+    yield* r.until(() => S.looks(V(at.x, Y + 0.6, at.z), 0.5, 24), 45); r.aloud(); yield 1.2; yield* r.say('4.3-15', { ...her(T), gap: 1.6 }); yield* r.say('4.3-01', { gap: 2.4 }); F.pose('stand', { x: at.x, y: LOW, z: at.z, yaw: Math.atan2(p.x - at.x, p.z - at.z) }); r.h?.stop?.(0.8); r.h = null; yield* r.say('4.3-02', her(F)); yield* r.say('4.3-03'); yield* r.say('4.3-04', her(F));
+    // "nobody is here": and in the water, over his own head, something hangs under the glass
+    const f = S.P.forward, l = Math.hypot(f.x, f.z) || 1; r.g = S.cast.shape('guest', ['f8/pool'], { layer: SHOWN }); r.g.pose('ceiling', { x: p.x + (f.x / l) * 0.7, y: Y, z: Math.max(8, Math.min(26, p.z + (f.z / l) * 0.7)), yaw: Math.atan2(f.x, f.z), H: 5.2 }); yield* r.say('4.3-05'); yield* r.talk(['4.3-06', her(F)], '4.3-07'); if (F.body) F.body.facing?.(Math.atan2(p.x - at.x, p.z - at.z)); yield 1; yield* r.say('4.3-08', { ...her(F), gap: 2 }); yield* r.say('4.3-09', her(F)); yield* r.say('4.3-10'); yield* r.say('4.3-11', { ...her(F), gap: 1 }); F.body?.sink?.(true); T.hide(); S.play('dishes', { pos: V(at.x, Y, at.z), vol: 0.0 }); S.play('step_water_1', { pos: V(at.x, Y, at.z), vol: 0.5, rate: 0.6 }); yield 2.6; F.hide(); r.g.hide(); S.X.meet('f8/pool');
+    S.play('childCry', { pos: V(at.x, SURF, at.z), vol: 0.5, dur: 6 }) ?? S.play('childHum', { pos: V(at.x, SURF, at.z), vol: 0.4, dur: 5, lp: 900 }); yield 1.8; const Sa = beside(S) ? S.cast.get('sara') : null; Sa?.look(() => S.P.eyePos); yield* r.say('4.3-12'); yield* r.say('4.3-13'); yield* r.say('4.3-14'); Sa?.look(null); S.v.with = 0; if (Sa) { S.sara.leave(); Sa.go({ x: 9.2, y: Y, z: -4.6 }, { pace: 1.7 }); }
+  }, stop(r, S) { r.h?.stop?.(0.2); for (const q of [r.f, r.two, r.g]) S.cast.unshape(q); }, after_(S) { S.v.with = 0; S.v.silent = 0; S.sara.leave(); } },
+  { id: '4.3 off', type: 'context', talks: false, after: ['4.3'], when: (S) => { const a = S.cast.get('sara'); return !a?.here || (!a.seen && !a.walking) || S.area !== 'f8'; }, *play(r, S) { S.cast.get('sara')?.away(); S.cast.free('sara'); } },
+  // ---------------- 4.4, 4.4a: two tapes ----------------
+  { id: '4.4', type: 'context', now: true, after: ['2.1'], when: (S) => S.v.tape === 'tapeChild' && S.in('f8/children'), *play(r, S) { yield* tape(r, S, S.device('f8/children', 'recorder'), ['4.4-01', '4.4-02', '4.4-03', '4.4-04', '4.4-05', function* () { yield 0.6; }, '4.4-06', '4.4-07', '4.4-08']); } },
+  { id: '4.4a', type: 'context', now: true, after: ['2.1'], when: (S) => S.v.tape === 'tapePool' && S.in('f8/observation'), *play(r, S) { yield* tape(r, S, S.device('f8/observation', 'recorder'), ['4.4a-01', '4.4a-02', '4.4a-03', '4.4a-04', '4.4a-05', function* (at) { S.play('childHum', { pos: at, vol: 0.4, rate: 0.72, dur: 3.5, lp: 1700 }); yield 2.4; }, '4.4a-06']); } },
+  // "don't let her sing after the light is out"
+  { id: '4.4a song', type: 'context', after: ['2.1'], when: (S) => S.D.read.has('poolback') && (pool(S) || S.in('f8/observation')) && S.device('f8/pool', 'switch')?.state === 0, *play(r, S) { yield 1.6; const x = 2, z = 20, m = (r.m = mother(S, SHOWN, x, z, 0)); r.h = hum(S, m); yield 4; yield* r.say('4.3-15', { ...her(m), again: true }); yield* r.until(() => S.device('f8/pool', 'switch')?.state === 1 || S.area !== 'f8', 40); }, stop(r, S) { r.h?.stop?.(1.5); S.cast.unshape(r.m); } },
+  // ---------------- 4.5 ----------------
+  { id: '4.5', after: ['4.3'], leave: (S) => S.v.f45 && S.area !== 'f8', when: (S) => pool(S) && !!S.D.been['f8/children'], past(S) { S.D.facts.add('seven'); }, *play(r, S) {
+    S.v.f45 = 1; S.v.silent = 1; const p = S.P.pos, V1 = { via: 'radio' }; yield 1.2; yield* r.talk('4.5-01', '4.5-02', ['4.5-03', { gap: 0.8 }], '4.5-04', '4.5-05', '4.5-06', ['4.5-07', { gap: 0.6 }]); const yaw = S.P.yaw; void V1; yield* r.until(() => Math.abs(Math.atan2(Math.sin(S.P.yaw - yaw), Math.cos(S.P.yaw - yaw))) > 1.3, 6); yield 1; const x = Math.max(-3.5, Math.min(9, p.x < -5 ? 1 : p.x + 2.5)), z = Math.max(13, Math.min(21.5, p.z < 11 ? 16 : p.z + (p.z > 17 ? -4 : 4))), T = (r.two = mother(S, SHOWN, x, z, 0)); yield* r.say('4.5-08'); S.X.sign(true); yield 0.8; yield* r.talk('4.5-09', '4.5-10', ['4.5-11', { gap: 1 }]); S.X.field.saw('mother', 'water'); r.h = hum(S, T); yield 3.5;
+    const near = yield* r.until(() => shore(S) < 1.4, 13); const side = x > 2.5 ? -1 : 1, F = (r.f = mother(S, REAL, Math.max(-4, Math.min(10, x + side * 6)), z, 0)); F.pose('stand', { ...F.at, yaw: Math.atan2(p.x - F.pos.x, p.z - F.pos.z) });
+    if (near) { yield* r.until(() => S.looks(V(F.pos.x, Y + 0.6, F.pos.z), 0.7, 24) || S.looks(V(T.pos.x, Y + 0.6, T.pos.z), 0.7, 24), 20); r.h?.stop?.(0.8); r.h = null; yield* r.say('4.5-12', her(F)); yield* r.say('4.5-13'); yield* r.say('4.5-14', her(F)); yield* r.say('4.5-15', { gap: 1 }); yield* r.say('4.5-16', { ...her(F), gap: 2 }); yield* r.say('4.5-17', her(F)); yield* r.say('4.5-18'); yield* r.say('4.5-19', { ...her(F), gap: 1 }); S.play('step_water_2', { pos: V(F.pos.x, Y, F.pos.z), vol: 0.6, rate: 0.5 }); goTo(T, p.x, p.z + (T.pos.z > p.z ? 1.8 : -1.8), 0.9); yield 2; yield* r.say('4.5-20', { ...her(T), gap: 1.2 }); }
+    else { yield* r.say('4.5-21', { ...her(T), gap: 2 }); yield* r.say('4.5-22', { ...her(T), gap: 1.4 }); }
+    r.h?.stop?.(1.5); r.h = null; F.body?.sink?.(true); T.body?.sink?.(true); yield 3.2; S.X.meet('f8/pool');
+  }, stop(r, S) { r.h?.stop?.(0.3); for (const q of [r.f, r.two]) S.cast.unshape(q); }, after_(S) { S.v.silent = 0; S.v.pool = S.t; } },
+  // up at the desk: the key, and a last word from her
+  { id: '4.5 hatch', type: 'context', after: ['4.5'], until: 'E6', gap: 6, when: (S) => S.in('f1/lobby', 'f1/reading', 'f1/lifthall') && (S.D.taken.has('keys-seven') || S.t - (S.v.pool ?? 0) > 90), *play(r, S) { yield 1.5; yield* r.say('4.5-23', { via: 'radio' }); S.v.sara7 = 1; } },
+];
+void E; void W;

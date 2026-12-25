@@ -1,0 +1,27 @@
+{
+  "name": "hotel-bellmont",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --open",
+    "dev:quiet": "vite",
+    "build": "vite build && npm run build:file",
+    "build:file": "vite build -c vite.file.config.js",
+    "rooms": "node tools/build-rooms.mjs",
+    "test:unit": "node --no-warnings --test tools/tests/unit.test.mjs tools/tests/hotel.test.mjs tools/tests/walk.test.mjs tools/tests/spaces.test.mjs tools/tests/furnish.test.mjs",
+    "test:play": "node --no-warnings --test tools/tests/rules.test.mjs tools/tests/play.test.mjs",
+    "test:lost": "node --no-warnings --test tools/tests/lost.test.mjs",
+    "measure": "node --no-warnings tools/measure.mjs",
+    "test:browser": "node tools/tests/browser.mjs",
+    "test": "node tools/test.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0",
+    "three-mesh-bvh": "0.10.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "vite": "8.4.5"
+  }
+}

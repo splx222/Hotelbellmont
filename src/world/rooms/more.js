@@ -1,0 +1,36 @@
+// The middles of the large rooms, set by hand after everything that belongs to a room's own story: what was being carried, mended,
+// kept behind a rope or simply left there. Rooms by id. Same frame F as in the floor files.
+import '../bigger.js';
+const N = 0, E = Math.PI / 2, S = Math.PI, W = -Math.PI / 2;
+export const MORE = {
+  'f1/service': (F) => { F.sackTruck(F.p(-22.6, -6.3, 0.3)); F.carton(F.p(-16.6, -6.55, 0.1)); },
+  'f2/dining': (F) => { F.diner(F.p(-2.6, 1.4), { turn: 0.5, seat: 'cloth', n: 4, on: [[['vase', { k: 3, f: ['#c8303c'] }], 0, 0]] }); F.diner(F.p(9.8, 7.4), { turn: 0.2, seat: 'cloth', gone: [2], on: [['candle', 0, 0]] }); F.highchair(F.p(6.6, 11.9, 2.6)); F.trolley(F.p(8.2, 3.6, 0.5), { c: 'brass', top: ['plates', 'teapot'], low: ['bowl', 'plates'] }); F.runner(F.p(2.25, 0.2), { w: 1.6, l: 5, c: 'cloth' }); F.ropePosts(F.p(-0.6, -2.2, 0.1), { w: 1.2 }); F.bust(F.p(13.2, 4.2, W)); },
+  'f2/kitchen': (F) => { const b = F.worktop(F.w(4.4), { w: 2, d: 0.62, back: true, low: ['pot', 'tin', 'pot'] }); F.lay(b.on(-0.6, 0.3), 'bread'); F.lay(b.on(0, 0.3), 'bowl', { fill: '#c86a3a' }); F.lay(b.on(0.6, 0.3), 'jar'); F.box3(F.p(-17.2, 5.7, 0.1), { w: 0.62, h: 0.84, d: 0.62, c: 'wood2' }); F.lay(F.p(-17.2, 5.7, 0.5, 0.8405), 'knife'); F.trolley(F.p(-8.9, 6.3, 1.4), { top: ['plates', 'pot'], low: ['towels', 'bowl'] }); F.crate(F.p(-17.6, 9.4, 0.05), { h: 0.4 }); F.lay(F.p(-17.6, 9.4, 0, 0.4005), 'fruit'); F.crate(F.p(-18.4, 9.35, -0.1), { h: 0.34 }); F.stool(F.p(-10.4, 5.6)); F.floorSign(F.p(-9.3, 2.3, 0.6)); F.puddle?.(F.p(-9.6, 8.4), { r: 0.5 }); F.lay(F.p(-15.6, 3.3, 1), 'rag', { c: '#c8c0a8' }); },
+  'f4/lounge': (F) => { F.magazineRack(F.p(12.9, 9.9, 0.3)); F.pram(F.p(10.2, 6.9, 0.7)); },
+  'f5/waiting': (F) => { F.magazineRack(F.p(5.1, 0.4, 0.5)); F.pram(F.p(1.2, -0.6, 2.2)); for (const x of [2.2, 2.9, 3.6]) F.chair(F.p(x, 2.2, N), { c: 'trim' }); F.wheelchair(F.p(-1.9, 2.1, 0.9)); F.scales(F.p(-3.5, 0.0, E)); F.floorSign(F.p(-1, -1.6, 0.4)); },
+  'f5/ward': (F) => { F.screen(F.p(8.4, 10.1, 0.2), { n: 3 }); F.trolley(F.p(13, 9.9, 0.9), { top: ['towels', 'dish'], low: ['jar'] }); F.scales(F.p(16.7, 6.6, W)); },
+  'f6/foyer': (F) => { F.popcornCart(F.p(-3.9, 5.1, 2.5)); F.ropePosts(F.p(0.3, 4.5, 0.15), { w: 2.6, n: 3 }); F.ropePosts(F.p(-1.4, -1.9, 0), { w: 1.6 }); F.bust(F.p(-4.2, -0.88, E)); F.lay(F.p(-3.1, 4.4, 1), 'ticket'); F.lay(F.p(-0.4, 3.8, 2.2), 'ticket'); },
+  'f6/dance': (F) => { const st = (x, z, a) => ({ ...F.p(x, z, a), y: F.cell().y + 0.3205 }); F.drumKit(F.p(-17.6, -1.9, 0.9)); F.doubleBass(st(-18.6, 2, E)); F.musicStand(st(-16.2, 2.6, W)); F.musicStand(st(-16.2, 4.2, W)); F.musicStand(st(-17.1, 5.1, W), { empty: true }); F.lay(F.p(-12.6, 5, 0.6), 'gloves'); F.ashStand(F.p(-5.5, 6.4)); },
+  'f6/music': (F) => { F.musicStand(F.p(12.2, 7.8, 2.4)); F.musicStand(F.p(15.8, 8.1, -2.4)); F.doubleBass(F.p(16.5, 8, -1.9)); },
+  'f6/billiard': (F) => { F.ashStand(F.p(13.9, -1.6)); F.bust(F.p(9.6, -2.4, 0.7)); F.magazineRack(F.p(16.2, 1.4)); },
+  'f7/garden': (F) => { F.tree(F.p(-17.4, -0.2)); for (const [x, z] of [[-18.4, 0.9], [-16.2, 0.8], [-17, 1.5], [-18.9, -1.2]]) F.stain(F.p(x, z, x), { p: 'litter', w: 0.7 }); F.wheelbarrow(F.p(-20.4, -1, 0.7)); F.puddle?.(F.p(-14.6, 0.8), { r: 0.45 }); F.plant(F.p(-13.2, -1.8), { h: 1.3 }); F.plant(F.p(-11.4, 3), { h: 1.1 }); },
+  'f7/lifthall': (F) => { F.bust(F.p(...mid(F, 0.1, 0.86), 2.4)); },
+  'f8/pool': (F) => { F.laneReel(F.p(11.8, 8.1, 0)); F.floats(F.p(10.6, 7.7, 0.2)); F.floats(F.p(14.4, 25.6, 0.9)); F.floorSign(F.p(-3.4, 9.4, 0.5)); F.floorSign(F.p(13.6, 16.8, 1.2)); F.lay(F.p(14, 20.7, 0.3), 'towels'); },
+  'f8/baths': (F) => { F.stool(F.p(17.6, 11.6)); F.wheelchair(F.p(17.2, 12.9, 0.8)); F.floorSign(F.p(18.2, 9, 1.2)); F.puddle(F.p(18.7, 10.6), { r: 0.55, rz: 0.4 }); },
+  'f8/pump': (F) => { const p = F.R.cells[0]; F.cableDrum(F.p(p.x0 + 1.1, p.z0 + 2.1, 0.4), { flat: true }); },
+  'f9/lifthall': (F) => { F.pallet(F.p(-1.7, -5.8, 0.1), { on: 'boxes' }); F.cableDrum(F.p(5.4, -3.9, 1.4)); },
+  'f9/fan': (F) => { F.pallet(F.p(-18.9, 5, 0.2), { on: 'sacks' }); F.cableDrum(F.p(-16.4, 5.9, 0.6), { flat: true }); F.lay(F.p(-16.4, 5.9, 0.5, 0.5505), 'lantern'); F.trestle(F.p(-19.6, 6.6, 0.1)); F.lay(F.p(-17.8, 4.1, 0.4), 'rag', { c: '#4a4438' }); },
+  'f9/generator': (F) => { F.cableDrum(F.p(-8.4, 9, 0.5)); F.pallet(F.p(-5.4, 14.2, 0.1), { on: 'bricks' }); F.sackTruck(F.p(-10.9, 13.6, 1.1)); F.stain(F.p(-7, 12.8), { w: 1.4, c: '#3a3028' }); },
+  'f9/boiler': (F) => { F.wheelbarrow(F.p(2.6, 14.6, 2.3)); F.pallet(F.p(4.6, 9.7, 0.15), { on: 'sacks' }); F.stain(F.p(1.4, 13.6), { w: 1.6, c: '#2a2420' }); },
+  'f9/workshop': (F) => { F.trestle(F.p(-9, -1.5, 0.05), { w: 0.9 }); F.trestle(F.p(-9, -0.6, -0.05), { w: 0.9 }); F.stain(F.p(-7.6, -1.6), { w: 1.1, c: '#3a3028' }); },
+  'f9/switch': (F) => { const c = F.R.cells[0]; F.cableDrum(F.p(c.x0 + 1.4, c.z1 - 1.1, 0.7)); },
+  'f10/laundry': (F) => { const c = F.R.cells[0]; F.ironingBoard(F.p((c.x0 + c.x1) / 2 + 0.6, c.z1 - 2, 0.2)); F.ironingBoard(F.p((c.x0 + c.x1) / 2 - 1.4, c.z1 - 2.1, 0.1), { bare: true }); F.puddle(F.p((c.x0 + c.x1) / 2, c.z0 + 1.6), { r: 0.6, rz: 0.4 }); },
+  'f10/defences': (F) => { F.trestle(F.p(3.2, 1.2, 0.2)); F.trestle(F.p(1.7, 1.4, 0.1)); F.pallet(F.p(1.4, 2.8, 0.1), { on: 'bricks' }); F.lay(F.p(3.2, 2.4, 0.5), 'cable'); },
+  'f10/recording': (F) => { F.musicStand(F.p(9.6, 11.7, 2.2)); F.cableDrum(F.p(8.7, 8.4, 0.3), { flat: true, r: 0.3 }); },
+  'f10/photographs': (F) => { F.lay(F.p(16.2, 0.9, 0.4), 'photo'); F.lay(F.p(16.7, 1.3, 1.2), 'photo'); F.lay(F.p(15.4, 1.1, 2), 'photo'); F.trestle(F.p(15.2, 1.9, 0.3), { h: 0.5 }); },
+  'f11/camp': (F) => { F.rockfall(F.p(-3.2, -24.3)); F.cableDrum(F.p(-0.5, -28.6, 0.4), { flat: true, r: 0.34 }); F.lay(F.p(-0.2, -26.6, 0.3), 'cable'); F.boxStack(F.s(1.9)); /* the way to the box with the cable stays open */ },
+  'f11/grips': (F) => { F.rockfall(F.p(7, -2.6)); F.rockfall(F.p(12.8, -2.9), { n: 7 }); F.rockfall(F.p(6.9, 1.4), { n: 5, w: 0.4 }); F.trestle(F.p(9.6, 6.5, 0.2), { h: 0.9 }); F.lay(F.p(9.4, 5.4, 1), 'brick'); },
+  'f11/ledge': (F) => { F.rockfall(F.p(20.6, 3.7), { n: 6, w: 0.35 }); F.lay(F.p(18.4, 3.6, 0.4), 'scarf'); F.rockfall(F.p(14.4, 11.6), { n: 5, w: 0.25 }); },
+  'f11/cavity': (F) => { F.rockfall(F.p(28.6, 1), { w: 0.6 }); F.rockfall(F.p(25, 16.2), { n: 8 }); F.pram(F.p(26.4, 19.4, 0.6)); F.wheelchair(F.p(25.4, -2.9, 2.2)); F.highchair(F.p(27.4, 24.2, -0.4)); F.pram(F.p(27.3, 21.6, -0.9)); F.rockfall(F.p(28.9, 23.8), { n: 6, w: 0.4 }); },
+};
+const mid = (F, u, v) => { const c = F.R.cells[0]; return [c.x0 + (c.x1 - c.x0) * u, c.z0 + (c.z1 - c.z0) * v]; };

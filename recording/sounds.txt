@@ -1,0 +1,845 @@
+DANIEL: STEPS AND BODY
+
+step_carpet.mp3   12 s
+Twelve single slow footsteps of a man in work boots on thick hotel carpet, soft and muffled, a clear gap of silence between each step, close, dry, no music.
+Used: Floors 1 to 4, 6, 7
+
+step_tile.mp3   12 s
+Twelve single slow footsteps of a man in work boots on hard ceramic tile, a clear gap of silence between each step, close, dry, no music.
+Used: Kitchen, hospital, pool edge
+
+step_wood.mp3   12 s
+Twelve single slow footsteps of a man in work boots on an old wooden floor, slight creak in some, a clear gap of silence between each step, close, dry, no music.
+Used: Dance floor, stage, old rooms
+
+step_metal.mp3   12 s
+Twelve single slow footsteps of a man in work boots on a steel grating, hollow ring, a clear gap of silence between each step, close, no music.
+Used: Floor 9, B-12, lifts
+
+step_concrete.mp3   12 s
+Twelve single slow footsteps of a man in work boots on bare concrete, a clear gap of silence between each step, close, dry, no music.
+Used: Floors 9 and 10, stairs
+
+step_rock.mp3   12 s
+Twelve single slow footsteps of a man in work boots on rough rock with grit and small stones, a clear gap of silence between each step, no music.
+Used: Floor 11, tunnels
+
+step_wet.mp3   12 s
+Twelve single slow footsteps of a man in work boots on wet ground in rain, small splashes, a clear gap of silence between each step, no music.
+Used: Forecourt
+
+step_water.mp3   14 s
+Ten single slow steps of a man wading through knee-deep still water in a large tiled hall, a clear gap of silence between each step, echo, no music.
+Used: Flooded pool hall, floor 8
+
+cloth_move.mp3   8 s
+Six short rustles of a heavy canvas work jacket, a clear gap of silence between each, very close, dry, no music.
+Used: Crouching, turning
+
+body_fall.mp3   2 s
+A man falls hard onto a carpeted floor, heavy body thud and cloth, one time, dry, no music.
+Used: Lunge of the Listener, collapse
+
+heartbeat.mp3   10 s   LOOP
+Slow heavy human heartbeat heard from inside the body, muffled, steady, no music.
+Used: Critical wound
+
+ears_ringing.mp3   6 s
+High thin ringing in the ears that slowly fades while muffled room sound returns, waking up after being knocked out, no music.
+Used: Waking up elsewhere
+
+bandage.mp3   5 s
+A cloth bandage unrolled, wrapped tight around an arm and torn off, close, dry, no music.
+Used: Using a dressing
+
+pills.mp3   3 s
+Small glass pill bottle opened, two pills shaken out, cap closed, close, dry, no music.
+Used: Painkiller
+
+
+THINGS HE USES
+
+bag_open.mp3   2 s
+Canvas tool bag opened, buckle and metal tools shifting inside, close, dry, no music.
+Used: Opening the bag
+
+bag_close.mp3   2 s
+Canvas tool bag closed, buckle snaps, tools settle inside, close, dry, no music.
+Used: Closing the bag
+
+pickup.mp3   1 s
+A small object picked up from a wooden table, soft scrape and hand, close, dry, no music.
+Used: Taking anything
+
+keys_pick.mp3   2 s
+A small ring of old metal keys with brass tags picked up and jingling once, close, dry, no music.
+Used: Keys
+
+flashlight.mp3   3 s
+Old metal flashlight switched on with one firm click, a clear gap of silence, then switched off with one softer click, close, dry, no music.
+Used: F
+
+battery_change.mp3   3 s
+Flashlight cap unscrewed, old batteries slide out, new ones click in, cap screwed shut, close, dry, no music.
+Used: R
+
+throw_object.mp3   1 s
+Short whoosh of a small object thrown by hand, cloth movement, dry, no music.
+Used: Q
+
+object_lands.mp3   5 s
+A small metal object lands on a hard floor and bounces a few times, then rolls to a stop, echo of a corridor, no music.
+Used: Thrown object
+
+spanner_kick.mp3   3 s
+A heavy steel spanner kicked by accident across a metal floor, loud clatter in a narrow pipe corridor, no music.
+Used: 3.3
+
+screws_out.mp3   7 s
+Four rusty screws turned out of a metal plate with a screwdriver, small squeaks, each drops on the floor, no music.
+Used: Vent covers
+
+pliers_cut.mp3   2 s
+Pliers cut a thick wire seal, one hard snap, close, dry, no music.
+Used: Wire seals
+
+multimeter.mp3   2 s
+Two metal probes touch contacts, a small dry tick and a soft electronic beep, no music.
+Used: Measuring, 1.2 and floor 0
+
+
+PAPER AND MAP
+
+map_unfold.mp3   2 s
+A large folded paper plan opened with both hands, stiff old paper, close, dry, no music.
+Used: Tab
+
+map_fold.mp3   2 s
+A large paper plan folded and a cardboard folder closed, close, dry, no music.
+Used: Tab
+
+map_lie.mp3   2 s
+Very soft single crackle of old paper moving by itself, a faint scratch, quiet and close, slightly wrong, no music.
+Used: Every time the map lies (C1.5). Nothing else may use it
+
+page_turn.mp3   1 s
+One old thick book page turned slowly, close, dry, no music.
+Used: Register, diary, map sheets
+
+pencil.mp3   2 s
+A pencil draws one short line and writes two words on paper, close, dry, no music.
+Used: Own marks, field notes
+
+
+DOORS AND FURNITURE
+
+door_open.mp3   2 s
+Old hotel room door, handle turned, latch clicks, heavy wooden door opens, close, small room, no music.
+Used: Room doors
+
+door_close.mp3   2 s
+Old heavy wooden hotel door closed calmly, latch clicks shut, close, small room, no music.
+Used: Room doors
+
+door_creak.mp3   9 s
+Three different slow creaks of an old wooden door opening by itself, a clear gap of silence between them, no music.
+Used: Slow opening, EV-5, E-CRAWL
+
+door_locked.mp3   2 s
+Locked wooden hotel door, handle rattled twice, door does not move, close, no music.
+Used: Locked doors
+
+door_handle_slow.mp3   6 s
+A brass door handle turned extremely slowly from the other side, faint metal squeal, tension, ends in one click, no music.
+Used: 713 (E6), 2.5, EV-14
+
+door_slam.mp3   2 s
+A heavy wooden door slammed shut in a long corridor, long echo, no music.
+Used: Chase 6.7
+
+door_main.mp3   4 s
+Large double entrance doors of an old grand hotel open, heavy wood and brass, big hall behind, no music.
+Used: 0.2
+
+door_metal_open.mp3   3 s
+Heavy rusty steel door unbolted and pulled open, deep groan, concrete room, no music.
+Used: Floor 9, B-12
+
+door_metal_close.mp3   3 s
+Heavy steel door pushed shut, deep boom and bolt, concrete room, no music.
+Used: Floor 9, B-12
+
+door_swing.mp3   3 s
+Pair of light hospital swing doors pushed open, flapping back and forth to a stop, no music.
+Used: Hospital, kitchen
+
+key_turn.mp3   2 s
+Old key pushed into a lock and turned twice, solid mechanism, close, dry, no music.
+Used: Unlocking
+
+card_lock.mp3   2 s
+Old magnetic card pulled through a reader, short beep, electric lock buzzes and releases, no music.
+Used: Staff card, floor 9
+
+keyhole.mp3   1 s
+A hand and a cheek touch a wooden door, tiny brass cover of a keyhole moved aside, very close, no music.
+Used: Looking through a keyhole
+
+drawer.mp3   4 s
+Wooden desk drawer pulled open, small things roll inside, a clear gap of silence, then pushed shut, close, dry, no music.
+Used: Searching
+
+wardrobe_open.mp3   2 s
+Old wooden wardrobe door opened, hinge creaks, empty hangers touch, close, no music.
+Used: Searching, hiding
+
+wardrobe_close.mp3   2 s
+Old wooden wardrobe door pulled shut from inside, hangers touch, muffled, no music.
+Used: Hiding
+
+locker.mp3   4 s
+Thin steel staff locker opened with a rattle, a clear gap of silence, then closed with a clank, close, no music.
+Used: Floors 8 to 10
+
+suitcase_open.mp3   2 s
+Two brass latches of an old leather suitcase snap open and the lid is raised, close, dry, no music.
+Used: Suitcases
+
+curtain.mp3   2 s
+Heavy velvet curtain drawn along a brass rail, rings sliding, close, no music.
+Used: Curtains
+
+furniture_push.mp3   5 s
+A heavy wardrobe on small castors pushed across a wooden floor, rumbling and scraping, then stops, no music.
+Used: Pushing furniture
+
+bed_sit.mp3   2 s
+A man sits down on an old spring mattress, springs creak, close, no music.
+Used: Sitting, EV-13, 412
+
+chair_move.mp3   2 s
+One wooden chair leg scrapes a short way over the floor in an empty room, then silence, no music.
+Used: Safe places, SAFE-2
+
+desk_bell.mp3   2 s
+Brass hotel reception bell struck once, clear ring, large quiet lobby, no music.
+Used: Front desk
+
+vent_grille.mp3   3 s
+Loose metal ventilation grille rattles and is lifted out of its frame, close, no music.
+Used: Vents
+
+cup_down.mp3   1 s
+A full china cup set down on its saucer, close, dry, no music.
+Used: 1.5, SAFE-4
+
+
+LIFTS
+
+lift_button.mp3   1 s
+Old lift button pressed, solid mechanical click with a small relay behind it, close, no music.
+Used: All lifts
+
+lift_bell.mp3   2 s
+Single soft bell of an old hotel lift arriving, slightly worn, no music.
+Used: Passenger lift
+
+lift_doors_open.mp3   3 s
+Old hotel lift doors slide open, smooth motor and brass rattle, no music.
+Used: Passenger lift
+
+lift_doors_close.mp3   3 s
+Old hotel lift doors slide shut, smooth motor, soft bump at the end, no music.
+Used: Passenger lift
+
+lift_start.mp3   2 s
+Old lift cabin starts moving down with a small jolt, motor and cable take the load, heard from inside, no music.
+Used: Passenger lift
+
+lift_ride.mp3   15 s   LOOP
+Inside an old wood-panelled hotel lift moving steadily, low motor hum, soft cable noise, faint ticks as floors pass, no music.
+Used: Passenger lift, 1.1
+
+lift_stop.mp3   2 s
+Old lift cabin slows and stops with a small jolt, brake clamps, heard from inside, no music.
+Used: Passenger lift
+
+service_doors.mp3   4 s
+Heavy scissor gate and steel door of an old service lift pulled open, loud metal rattle, no music.
+Used: Service lift
+
+service_ride.mp3   15 s   LOOP
+Inside a rough steel service lift moving slowly, rattling walls, grinding motor, chain noise, no music.
+Used: Service lift, EV-1
+
+old_lift_power.mp3   5 s
+Ancient lift machinery wakes up, relays click one after another, a motor strains and begins to hum, huge cave echo, no music.
+Used: 6.2
+
+old_lift_doors.mp3   4 s
+Rusty lift doors scrape open, long metal shriek, huge cave echo, no music.
+Used: 6.2, 7.1a
+
+old_lift_ride.mp3   20 s   LOOP
+Inside a rusty old lift going down a rock shaft, groaning steel, counterweight passing, deep air, no music.
+Used: 6.2 to 7.1
+
+lift_power_lost.mp3   4 s
+Power fails in a moving lift, a fuse blows with a crack, motor dies down, emergency lamp clicks on, heard from inside, no music.
+Used: 7.1
+
+
+LIGHT AND ELECTRICITY
+
+switch.mp3   3 s
+Old bakelite wall light switch flicked on with one solid click, a clear gap of silence, then flicked off, close, dry, no music.
+Used: Lamps
+
+panel_door.mp3   2 s
+Thin steel door of an electric switch panel opened, hinge squeaks, close, no music.
+Used: Panels
+
+fuse_in.mp3   2 s
+Large ceramic fuse pushed firmly into its holder, metal contacts snap, close, dry, no music.
+Used: Panels, old lift
+
+main_lever.mp3   2 s
+Large electric main switch lever thrown, heavy clunk with a spark and a hum starting, concrete room, no music.
+Used: 1.2, 3.2
+
+power_up.mp3   6 s
+Electricity returns to a whole floor, relays click far away one after another, lamps ping, hum rises, no music.
+Used: 1.2, 3.2
+
+lights_out.mp3   3 s
+All lights of a long corridor die at once, a hard electric thump, hum falls to total silence, no music.
+Used: 6.7, E-UP. One of the four loud moments
+
+lamp_buzz.mp3   10 s   LOOP
+Faint electric buzz of an old light bulb, close, steady, no music.
+Used: Lamps
+
+lamp_flicker.mp3   5 s
+Old light bulb flickers, short irregular electric crackles and ticks, close, no music.
+Used: 1.7, dead lamps
+
+tube_start.mp3   3 s
+Fluorescent tube light starts, clicks and blinks several times, then steady hum, no music.
+Used: Floors 5, 9, 10
+
+lamp_swing.mp3   5 s
+A hanging metal lamp swings on its chain, small rhythmic squeaks getting slower, no music.
+Used: The Guest touched it
+
+
+MACHINES, FLOORS 8 AND 9
+
+generator_start.mp3   6 s
+Large diesel generator cranks, coughs and starts running, concrete room, no music.
+Used: Generator room
+
+generator.mp3   15 s   LOOP
+Large old diesel generator running steadily in a concrete room, deep and even, no music.
+Used: Generator room
+
+fan_start.mp3   7 s
+Huge old ventilation fan starts slowly, blades begin to chop the air, speed rises, metal duct resonates, no music.
+Used: 3.2
+
+fan.mp3   15 s   LOOP
+Huge ventilation fan running in a metal duct, low rhythmic chop of the blades, no music.
+Used: Fan room
+
+pump_start.mp3   5 s
+Old electric water pump starts, motor whines up, water begins to move in pipes, no music.
+Used: Pump station
+
+pump.mp3   15 s   LOOP
+Old electric water pump running, motor hum and water pulsing in pipes, tiled room, no music.
+Used: Pump station
+
+water_falls.mp3   10 s
+A large pool slowly drains, deep gurgling far below, water level sinks in a tiled hall, no music.
+Used: After the pumps
+
+boiler.mp3   15 s   LOOP
+Old steam boiler working, low rumble, ticking hot metal, faint hiss, no music.
+Used: Boiler room
+
+steam.mp3   10 s   LOOP
+Steam leaking from a pipe under pressure, steady sharp hiss, no music.
+Used: Floor 9
+
+valve_turn.mp3   4 s
+Rusty valve wheel forced round, metal squeals, then turns easier, no music.
+Used: Pipes
+
+pipe_knock.mp3   5 s
+Old water pipe knocks a few times inside a wall, dull metal, far and near, no music.
+Used: Everywhere, quiet
+
+
+TELEPHONES, TELEVISION, RADIO, TAPES
+
+phone_ring.mp3   6 s
+Old black British telephone rings, double ring, pause, double ring, loud mechanical bell in a quiet room, no music.
+Used: 1.4, 7.2, EV-2
+
+phone_ring_far.mp3   6 s
+Old British telephone, double ring, heard through two walls of an empty hotel, muffled, no music.
+Used: EV-2, floors 2 to 4
+
+phone_pickup.mp3   1 s
+Heavy bakelite telephone receiver lifted off its cradle, close, dry, no music.
+Used: Phones
+
+phone_hangup.mp3   1 s
+Heavy bakelite telephone receiver put down, bell gives a tiny ting, close, dry, no music.
+Used: Phones
+
+phone_tone.mp3   6 s   LOOP
+Old British telephone dial tone in the receiver, low steady purr, narrow sound, no music.
+Used: Phones
+
+phone_short_tones.mp3   5 s
+Short repeated disconnect tones in an old telephone receiver, narrow sound, no music.
+Used: 1.2
+
+phone_breath.mp3   8 s   LOOP
+Slow calm human breathing heard through an old telephone receiver, narrow crackling line, no music.
+Used: 1.2
+
+tv_on.mp3   2 s
+Old tube television switched on, thunk, rising high whine, static crackle on the glass, no music.
+Used: Televisions, 2.2
+
+tv_off.mp3   1 s
+Old tube television switched off, thunk and falling whine, no music.
+Used: Televisions
+
+tv_static.mp3   10 s   LOOP
+White noise of an old television without a signal, small loudspeaker, no music.
+Used: Televisions
+
+radio_open.mp3   1 s
+Hand-held two-way radio, short click and squelch burst as the channel opens, no music.
+Used: Every radio line
+
+radio_close.mp3   1 s
+Hand-held two-way radio, short squelch tail and click as the channel closes, no music.
+Used: Every radio line
+
+radio_noise.mp3   10 s   LOOP
+Hand-held two-way radio with weak signal, soft hiss and crackle, small speaker, no music.
+Used: Radio, deep floors
+
+radio_lost.mp3   3 s
+Two-way radio connection breaks up in the middle and dies in a burst of static, no music.
+Used: 3.5, 4.1, 5.2, 7.1
+
+car_radio_shift.mp3   3 s
+Car radio slides by itself from music to another frequency, whistles and static between stations.
+Used: 0.1
+
+tape_buttons.mp3   4 s
+Cassette recorder play button pressed with a mechanical clunk, a clear gap of silence, then the stop button, clunk, close, dry, no music.
+Used: Tapes
+
+tape_hiss.mp3   10 s   LOOP
+Quiet hiss and slight flutter of an old cassette tape playing silence, no music.
+Used: Under every tape
+
+speaker_crackle.mp3   3 s
+Old hotel wall loudspeaker crackles awake, hum and one pop, no music.
+Used: 1.1, 6.3, EV-12
+
+computer_hum.mp3   10 s   LOOP
+Old 1980s office computer, small fan and disk hum, tube monitor whine, no music.
+Used: Reception, floor 9
+
+computer_message.mp3   1 s
+Single dull beep of a 1980s computer, then two ticks of the disk, no music.
+Used: Messages on screens
+
+camera_switch.mp3   1 s
+Security monitor switches to another camera, relay click and short picture noise, no music.
+Used: 3.1, 3.5
+
+projector.mp3   15 s   LOOP
+Old film projector running, fast mechanical clatter of film through the gate, fan, no music.
+Used: Cinema
+
+projector_stop.mp3   3 s
+Old film projector stops, film slows down and the reel turns out, no music.
+Used: Cinema
+
+
+WATER
+
+tap_on.mp3   2 s
+Old bathroom tap squeaks open, water begins to run into a basin, no music.
+Used: Bathrooms
+
+tap_run.mp3   8 s   LOOP
+Water running from an old tap into a ceramic basin, small tiled bathroom, no music.
+Used: 408, bathrooms
+
+tap_off.mp3   2 s
+Old bathroom tap squeaks shut, last drops into a ceramic basin, no music.
+Used: Bathrooms
+
+shower.mp3   8 s   LOOP
+Old shower running behind a curtain in a tiled bathroom, no music.
+Used: Bathrooms
+
+flush.mp3   7 s
+Old toilet with a high cistern flushed, water rushes and refills, tiled room, no music.
+Used: Bathrooms
+
+drip.mp3   10 s
+Eight single water drops falling into a puddle, long uneven gaps, tiled room echo, no music.
+Used: Floors 4, 8, 9, 11
+
+water_drift.mp3   8 s
+Something large and slow moves through still water in a big tiled hall, soft swell, no splash, no music.
+Used: The Mother
+
+water_hands.mp3   3 s
+Two hands break the surface of still water and grab, sudden wet splash, close, no music.
+Used: The Mother touches him
+
+water_under.mp3   6 s
+Pulled under water, all sound turns deep and muffled, bubbles, then silence, no music.
+Used: The Mother
+
+water_other_steps.mp3   8 s
+Bare feet wade slowly through knee-deep water somewhere in a large tiled hall, direction unclear, echo, no music.
+Used: 4.1 to 4.5
+
+
+THE AIR OF EACH PLACE
+
+amb_lobby.mp3   30 s   LOOP
+Room tone of a large warm quiet hotel lobby at night, carpet and wood, very faint ventilation, no voices, no music.
+Used: Floor 1
+
+amb_corridor.mp3   30 s   LOOP
+Room tone of a long carpeted hotel corridor under the ground, dull and still, very low air hum, no voices, no music.
+Used: Floors 2 to 4, 7
+
+amb_hospital.mp3   30 s   LOOP
+Room tone of an empty old hospital ward, faint tube light hum, hard tiled echo, no voices, no music.
+Used: Floor 5
+
+amb_cinema.mp3   30 s   LOOP
+Room tone of an empty old cinema, very dry and dead, velvet, faint air, no voices, no music.
+Used: Floor 6
+
+amb_pool.mp3   30 s   LOOP
+Large empty indoor swimming hall, gentle water lapping, long tiled echo, single drops far away, no music.
+Used: Floor 8
+
+amb_technical.mp3   30 s   LOOP
+Underground technical level, low machine hum through walls, pipes ticking, slight air movement, no music.
+Used: Floor 9
+
+amb_service.mp3   30 s   LOOP
+Bare staff corridors under a hotel, dull low hum, old linoleum and paint, dead air, no music.
+Used: Floor 10
+
+amb_tunnel.mp3   30 s   LOOP
+Narrow rock tunnel deep underground, still damp air, rare drops, faint low wind, no music.
+Used: Floor 11
+
+amb_cavity.mp3   30 s   LOOP
+Gigantic dark cave, very deep slow air movement, enormous echo, pressure on the ears, no water, no music.
+Used: 6.0
+
+amb_zero.mp3   30 s   LOOP
+Perfectly silent long corridor that is somehow too quiet, almost nothing, a hint of slow breathing of many sleepers behind walls, no music.
+Used: Floor Zero
+
+vent_low.mp3   15 s   LOOP
+Weak ventilation behind a ceiling grille, soft steady air, no music.
+Used: Everywhere
+
+vent_high.mp3   15 s   LOOP
+Strong ventilation in metal ducts, steady rushing air with a slight rattle, no music.
+Used: After 3.2
+
+wind_doors.mp3   15 s   LOOP
+Night wind pushing against large old entrance doors, heard from inside, no music.
+Used: 0.2, reception
+
+rain.mp3   30 s   LOOP
+Heavy steady night rain on stone ground and a car roof near the sea, no music.
+Used: Forecourt
+
+sea.mp3   30 s   LOOP
+Dark sea waves against rocks at night, some distance below, no music.
+Used: Causeway
+
+
+THE DRIVE
+
+car_inside.mp3   30 s   LOOP
+Inside an old car driving at night in heavy rain, engine hum, tyres on a wet road, rain on the roof, no music.
+Used: 0.1
+
+car_wipers.mp3   4 s   LOOP
+Old windscreen wipers, two even strokes on wet glass, heard from inside the car, no music.
+Used: 0.1
+
+car_stop.mp3   5 s
+Old car slows on gravel, stops, hand brake, engine switched off, rain stays, no music.
+Used: 0.1
+
+car_door.mp3   3 s
+Old car door opened from inside, rain becomes loud, door slammed, no music.
+Used: 0.1, 0.2
+
+
+THE HOTEL FAR AWAY
+
+far_steps.mp3   8 s
+Slow footsteps on the floor above, heard through a ceiling, cross the room and stop, no music.
+Used: Floors 2 to 4, EV-6
+
+far_talk.mp3   10 s
+Two people talk calmly in the next room, heard through a wall, no word can be understood, no music.
+Used: Floors 2 to 4, 7
+
+far_trolley.mp3   8 s
+Hotel room service trolley with rattling glasses rolls along a distant corridor and fades away, no music.
+Used: Floors 2 to 7
+
+far_dishes.mp3   6 s
+Plates and cutlery being washed and stacked in a distant kitchen, soft, no music.
+Used: 0.2
+
+far_door.mp3   3 s
+A door closes somewhere far away in a large quiet building, long soft echo, no music.
+Used: Everywhere
+
+building_settles.mp3   5 s
+Deep low groan of a large old building settling inside rock, once, no music.
+Used: Everywhere, rare
+
+dumb_waiter.mp3   6 s
+Small old kitchen lift moves up inside a wall, rope and pulley creak, stops with a knock, no music.
+Used: Floor 2 to 7
+
+rat.mp3   3 s
+One rat runs quickly over a sheet metal duct above, tiny claws, gone, no music.
+Used: 1.2
+
+moth.mp3   5 s
+A moth beats against a hot glass lamp, tiny irregular taps, no music.
+Used: False sign on a ceiling
+
+insulation_falls.mp3   3 s
+A piece of loose insulation tears and hangs from the ceiling, dust trickles down, no music.
+Used: E-UP
+
+
+THE GUEST
+
+klak.mp3   14 s
+Eight separate loud cracks of a large dry joint, like bamboo snapping or a knuckle cracking, each a little different, a clear gap of silence between them, close, dry, no echo, no music.
+Used: Its one sound. The most important file in this list
+
+klak_fast.mp3   4 s
+Many large dry joints crack one after another, faster and faster, like snapping bamboo, moving overhead, no music.
+Used: Before a danger, 6.7
+
+guest_scratch.mp3   5 s
+Something hard scratches slowly over plaster above a ceiling, very quiet, then stops, no music.
+Used: 1.7, 2.4
+
+guest_grip_plaster.mp3   8 s
+Six single dull taps of a long bone claw taking hold of a plaster ceiling, a little dust falls, gaps of silence between them, no music.
+Used: Moving on ceilings
+
+guest_grip_metal.mp3   8 s
+Six single light taps of a long bone claw taking hold of a steel pipe, gaps of silence between them, no music.
+Used: Moving on pipes
+
+guest_in_vent.mp3   6 s
+A long thin body drags itself slowly through a sheet metal air duct, metal bends and pops back, no music.
+Used: Vents
+
+ceiling_tile.mp3   4 s
+A ceiling tile bends under a heavy weight, slow creak, small crumbs fall, no music.
+Used: Sign that it is above
+
+ceiling_tile_falls.mp3   2 s
+A ceiling tile breaks loose and shatters on the carpet, dust, no music.
+Used: E-UP, chase
+
+dust_falls.mp3   4 s
+Fine plaster dust trickles from a ceiling onto a carpet and a sleeve, very quiet, close, no music.
+Used: Sign that it is above
+
+guest_gap.mp3   5 s
+A large bony body squeezes through a gap above a door, skin over wood, joints cracking softly, no music.
+Used: Over a door
+
+guest_breath.mp3   12 s   LOOP
+Very slow breathing of a big creature through a wide wet throat, long pauses, extremely close, no music.
+Used: Within 4 m
+
+guest_mouth.mp3   4 s
+A large mouth and throat open slowly, wet skin stretching, no voice, no music.
+Used: E-UP, 7.3
+
+guest_unfold.mp3   5 s
+A seated human body unfolds into something much longer, dozens of joints crack, cloth tears, fast and wrong, no music.
+Used: 412
+
+guest_attack.mp3   3 s
+Sudden attack from above, rush of air, heavy weight, bones, a hard hit, cut to silence, no music.
+Used: The first attack. One of the four loud moments
+
+guest_chase.mp3   12 s   LOOP
+Something large races along a ceiling behind you, claws biting into plaster, joints cracking in a fast uneven rhythm, no voice, no music.
+Used: 6.7
+
+laugh_wrong.mp3   4 s
+Something that is not human tries to imitate laughter, wrong rhythm, wrong pauses, no joy, inside a metal air duct, no music.
+Used: 3.2, first
+
+laugh_almost.mp3   4 s
+The same imitation of human laughter, now almost right, but still slightly wrong, inside a metal air duct, no music.
+Used: 3.2, second
+
+guest_voice_bed.mp3   6 s
+Deep stone grinding on stone and slow air through a very wide pipe, like the breath of a cave trying to speak, no words, no music.
+Used: 7.1a, laid under its one own line
+
+
+THE OTHER CREATURES
+
+listener_breath.mp3   16 s
+Four different phrases of quiet human-like breathing from a small creature in the dark, copying a man, gaps of silence between them, close, no music.
+Used: The Listener, 3.3
+
+listener_crawl.mp3   6 s
+A small thin creature crawls slowly over a concrete and metal floor, bare palms and knees, no music.
+Used: 3.3
+
+listener_ears.mp3   3 s
+Two large thin leathery ears turn and brush against a wall, very quiet, close, no music.
+Used: 3.3
+
+listener_lunge.mp3   2 s
+A small creature leaps from the dark with a sharp shriek and rushes past, bare hands on the floor, no music.
+Used: 3.3
+
+duty_cloth.mp3   3 s
+Starched uniform cloth moves very slightly right behind your ear, white glove on brass, no steps, no music.
+Used: The Duty
+
+duty_tray.mp3   2 s
+Glasses on a silver tray touch each other once, very close, quiet corridor, no music.
+Used: The Duty
+
+mother_hum.mp3   28 s
+A woman hums a slow sad lullaby alone in a large tiled swimming hall, 60 beats per minute, minor key, very soft, wet echo, no words, no music.
+Used: 4.3, 4.5. Please make three takes
+
+child_cry.mp3   8 s
+A small child cries quietly under water, muffled and far away, large tiled hall, no music.
+Used: 4.3
+
+child_hum.mp3   10 s
+A small child hums a few notes of a slow lullaby in an empty swimming hall, far away, echo, no music.
+Used: EV-11
+
+sleepers.mp3   12 s   LOOP
+Hundreds of sleepers breathe slowly in exactly the same rhythm behind closed doors, very soft, no music.
+Used: 6.4
+
+standing_breath.mp3   12 s   LOOP
+Thirty people stand in a room and breathe quietly in exactly the same rhythm, no music.
+Used: 5.3a
+
+standing_gasp.mp3   3 s
+Thirty people breathe in sharply at the same moment and hold their breath, then silence, no music.
+Used: 5.3a
+
+whispers.mp3   30 s   LOOP
+Dozens of different voices whisper at the same time in a huge dark cave, no word can be understood, no music.
+Used: 6.0
+
+
+SINGLE MOMENTS
+
+three_knocks.mp3   4 s
+Three slow heavy knocks on a thick door, even gaps, dull and close, then silence, no music.
+Used: 1.4, 2.5, MAP-6, 6.7, EV-13. Always this one recording
+
+three_knocks_lift.mp3   4 s
+Three slow knocks on sheet metal from inside a closed lift, dry and metallic, then silence, no music.
+Used: The very last sound of the game
+
+metal_hit.mp3   2 s
+One short hard metallic hit in a room behind you, then silence, no music.
+Used: 3.6
+
+scream_412.mp3   3 s
+A man's scream that turns into something not human, sudden, very close, small room, no music.
+Used: 412. One of the four loud moments
+
+blink_713.mp3   1 s
+Extremely short violent electric crack with a deep hit, cut off dead, no music.
+Used: 713. One of the four loud moments
+
+doors_zero.mp3   10 s
+Many hotel doors open one after another along an endless corridor while someone runs past them, no music.
+Used: 6.7
+
+clock_stopped.mp3   3 s
+A large wall clock tries to move its hand, one tick, and stays stuck, no music.
+Used: Reception, 22:43
+
+blanket_sinks.mp3   4 s
+A heavy blanket slowly sinks down onto an empty bed, soft cloth, air leaves it, no music.
+Used: 2.3
+
+rock_crumbs.mp3   4 s
+A few small stones break from a cave wall high above and fall a long way, no music.
+Used: Floor 11
+
+
+MUSIC THAT PLAYS FROM THINGS IN THE HOTEL
+
+music_car.mp3   30 s   LOOP
+Slow old British dance band tune from the 1950s, played through a small weak car radio, no singing.
+Used: 0.1. Better made with a music generator
+
+music_lobby.mp3   30 s   LOOP
+Gentle old hotel waltz with strings and piano, played through an old lobby radio, no singing.
+Used: Floor 1. Music generator
+
+music_tv.mp3   15 s   LOOP
+Cheerful light orchestra jingle of a 1970s hotel advertisement on a small television, no singing, no music.
+Used: 2.1. Music generator
+
+music_pool.mp3   30 s   LOOP
+Slow dreamy old ballroom tune from hanging loudspeakers in a huge empty swimming hall, worn record, long echo, no singing.
+Used: 4.1, 4.5. Music generator
+
+music_zero.mp3   30 s   LOOP
+Very quiet old hotel waltz, slightly too slow, from many small ceiling speakers along an endless corridor, no singing.
+Used: 6.3. Music generator
+
+
+MENU
+
+ui_key.mp3   1 s
+Brass key with a heavy tag lifted off a wooden key board, close, dry, no music.
+Used: Menu buttons
+
+ui_stamp.mp3   1 s
+Rubber stamp pressed on a hotel form, once, close, dry, no music.
+Used: Saving, starting

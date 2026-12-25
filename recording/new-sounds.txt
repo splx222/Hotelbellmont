@@ -1,0 +1,236 @@
+HOTEL BELLMONT: SOUNDS STILL TO COME (53)
+
+The game made these itself. Each one works already, yours will simply take its place.
+Save each file under the name given, as mp3 or wav, in the folder recording/sounds. Not all are needed: any you leave out stays as it is.
+The most important ones stand first. LOOP = it goes round and round, so it should stay even.
+Volume doesn't matter, it is set when they go in.
+
+
+SCARES
+
+guest_shriek.mp3   2 s
+A tall inhuman creature shrieks straight into your face, sudden, torn, half scream half animal, wet throat, very close, no echo, no music.
+Used: When the creature jumps at you out of the dark, room 713
+
+sara_scream.mp3   2 s
+A woman screams in pure terror, one long scream, small hotel room, real, not theatrical, no music.
+Used: Room 412: Sara in the doorway. Your voice for Sara would fit best
+
+low_hit.mp3   3 s
+Deep dark cinematic impact, a huge low boom with a metallic edge that you feel in the chest, short tail, no music.
+Used: Under every jump scare
+
+lamp_dies.mp3   1 s
+All lamps of a corridor go out at once: a heavy electric clunk, a short spark, the hum dies, no music.
+Used: The lights go out in a scare
+
+lamp_strike.mp3   1 s
+A broken fluorescent tube strikes and fails: two or three small electric ticks and a very short buzz, no music.
+Used: Broken lamps flicker
+
+
+THE HOTEL IN THE DARK
+
+dread.mp3   20 s   LOOP
+Very low uneasy drone, almost only felt, slow beating between two deep tones, distant air, no melody, no music.
+Used: Under everything, louder the deeper the story goes
+
+far_groan.mp3   6 s
+Far away in a huge old building something groans, half building, half throat, through many walls, no music.
+Used: Now and then, from nowhere
+
+far_scream.mp3   3 s
+A distant human scream several floors away, muffled through walls and air shafts, long echo, no music.
+Used: Now and then, from chapter 2
+
+far_drag.mp3   4 s
+Something heavy is dragged over a floor above, two pulls, then it is dropped, muffled through the ceiling, no music.
+Used: Now and then, from above
+
+far_murmur.mp3   6 s   LOOP
+Several people talk quietly behind a wall, no word can be understood, no music.
+Used: Behind some doors
+
+far_murmur_short.mp3   2 s
+One man says a short sentence behind a wall, no word can be understood, no music.
+Used: Behind some doors
+
+far_murmur_polite.mp3   3 s
+A polite hotel clerk says one sentence out of a broken loudspeaker, no word can be understood, no music.
+Used: Dead loudspeaker
+
+
+DOORS, FURNITURE, HANDS
+
+picture_straight.mp3   1 s
+A framed picture on a wall is pushed straight by hand: wood slides softly over wallpaper and touches the wall once, very quiet, close, no music.
+Used: Straightening a picture
+
+wardrobe_scary_open.mp3   3 s
+An old heavy hotel wardrobe door opens very slowly, a long deep unsettling creak, the empty inside answers, no music.
+Used: Opening a wardrobe. Replaces your first one
+
+wardrobe_scary_close.mp3   2 s
+An old heavy wardrobe door creaks shut and knocks once against the frame, hollow, no music.
+Used: Closing a wardrobe. Replaces your first one
+
+iron_door_creak.mp3   3 s
+A rusty steel door moves on its hinges, long low metal groan, no music.
+Used: Technical doors
+
+case_creak.mp3   1 s
+A wooden lid opens with a short dry creak, no music.
+Used: Cases, boxes, chests
+
+wood_touch.mp3   1 s
+A small wooden thing is moved on a wooden table, short, dull, dry, no music.
+Used: Small wooden things, boxes
+
+latch.mp3   1 s
+A small metal latch snaps open, close, dry, no music.
+Used: Suitcase locks, door bolts, the car door
+
+castor_squeak.mp3   1 s
+Old rubber castors squeak once as a trolley is pushed a little, no music.
+Used: Trolleys, wheelchair, a door that closes by itself
+
+till_open.mp3   1 s
+An old mechanical cash till rings and its drawer springs open, no music.
+Used: Cash till
+
+typewriter_key.mp3   1 s
+One key of an old typewriter is struck, no music.
+Used: Typewriter
+
+billiard_hit.mp3   1 s
+Two billiard balls touch, one rolls and knocks on the cushion, no music.
+Used: Billiard room
+
+piano_note.mp3   3 s
+One low note on an old piano that is slightly out of tune, it rings for a while.
+Used: Piano
+
+match_strike.mp3   1 s
+A match is struck and catches fire, close, dry, no music.
+Used: Candles, lanterns
+
+candle_blow.mp3   1 s
+A short breath blows a candle out, no music.
+Used: Candles, lanterns
+
+glass_break.mp3   2 s
+A drinking glass falls and breaks on a hard floor, pieces scatter, no music.
+Used: Something thrown or dropped
+
+bolt_hit.mp3   1 s
+A steel bolt is struck once with a tool, dull, no music.
+Used: Repairs
+
+
+MACHINES
+
+lamp_hum.mp3   8 s   LOOP
+Low steady electric hum of a transformer, no music.
+Used: Switch rooms, old devices
+
+tube_hum.mp3   8 s   LOOP
+Quiet buzzing of fluorescent tubes, steady, no music.
+Used: Light boxes
+
+motor_run.mp3   8 s   LOOP
+An old electric motor runs steadily in a workshop, no music.
+Used: Workshop, floor 9
+
+engine_stop.mp3   3 s
+A big diesel generator is switched off and runs down, no music.
+Used: Generator
+
+steam_rise.mp3   3 s
+Steam pressure rises in a pipe until it hisses loudly, no music.
+Used: Valves on floor 9
+
+gas_ring_on.mp3   1 s
+A gas ring of a kitchen stove is lit with a soft whump, no music.
+Used: Kitchen
+
+gas_ring.mp3   6 s   LOOP
+A gas flame burns quietly on a kitchen stove, no music.
+Used: Kitchen
+
+fire.mp3   10 s   LOOP
+A small fire burns in an iron stove, quiet crackling, no music.
+Used: Stoves
+
+fridge_open.mp3   1 s
+An old refrigerator door is pulled open, rubber seal and rattling bottles, no music.
+Used: Kitchen, bars
+
+fridge_close.mp3   1 s
+An old refrigerator door falls shut, bottles rattle, no music.
+Used: Kitchen, bars
+
+fridge_hum.mp3   8 s   LOOP
+An old refrigerator hums and trembles, no music.
+Used: Kitchen, bars
+
+needle_down.mp3   1 s
+The needle of a gramophone is put on a dusty record, no music.
+Used: Gramophone
+
+needle_up.mp3   1 s
+The needle of a gramophone is lifted off a record, short scratch, no music.
+Used: Gramophone
+
+radio_music.mp3   20 s   LOOP
+Old dance band music from a small weak radio, no singing.
+Used: Radios in the rooms
+
+tv_tone.mp3   5 s   LOOP
+Steady test tone of a television after the end of the programme, no music.
+Used: Televisions
+
+
+WATER AND THE CAR
+
+bath_run.mp3   8 s   LOOP
+Water runs into a half full bath, no music.
+Used: Baths
+
+pool_lap.mp3   10 s   LOOP
+Small waves lap quietly against tiles in a huge empty swimming hall, no music.
+Used: Pool
+
+car_tyres.mp3   10 s   LOOP
+Car tyres on a wet narrow road, heard from inside the car, no music.
+Used: The drive
+
+rain_roof.mp3   10 s   LOOP
+Heavy rain on the roof of a car, heard from inside, no music.
+Used: The drive
+
+
+BETTER SECOND TRIES (you gave these, they came out weak or short)
+
+multimeter.mp3   1 s
+A multimeter beeps once, short and thin, no music.
+Used: Measuring
+
+computer_message.mp3   1 s
+A 1990s computer shows a message with one dull beep, no music.
+Used: Computers
+
+vent_grille.mp3   2 s
+A loose metal air grille rattles as something passes behind it, no music.
+Used: Vents
+
+moth.mp3   3 s
+A moth flutters against a glass lamp, no music.
+Used: Lamps
+
+music_zero.mp3   30 s   LOOP
+Very quiet old hotel waltz, slightly too slow, from many small ceiling speakers along an endless corridor, no singing.
+Used: Floor Zero
+
+spanner_kick.mp3   3 s
+A heavy steel spanner is kicked over a metal floor, loud clatter in a narrow pipe corridor, no music.
+Used: B-12

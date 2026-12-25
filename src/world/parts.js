@@ -1,0 +1,23 @@
+// Parts that many models share: dials, bolts, glass screens, handwheels, reels.
+import { hoop } from './shapes.js';
+
+export const PI = Math.PI, S = 'metal', G = 'brass', BK = '#1a1b1c:leather', two = (f) => { f(-1); f(1); };
+// small parts, seen only from close by: hotel.js leaves them out further off
+export const small = (K, f) => { const p = K.M.p, a = p?.length; f(); if (a != null && K.M.p.length > a) (K.M.fine ??= []).push([a, K.M.p.length]); };
+// draws what is turned on a lathe with its axis along z (towards the viewer) or x
+export const front = (K, x, y, z, f) => K.tilt(x, y, z, PI / 2, 0, 0, f), side = (K, x, y, z, f) => K.tilt(x, y, z, 0, 0, -PI / 2, f);
+// a round print, seen from the front
+export const round = (K, cell, x, y, z, r, n = 16, q = 0.48) => { for (let k = 0; k < n; k += 2) { const P = (j) => [x + Math.cos((j / n) * 2 * PI) * r, y + Math.sin((j / n) * 2 * PI) * r, z], T = (j) => [0.5 + Math.cos((j / n) * 2 * PI) * q, 0.5 - Math.sin((j / n) * 2 * PI) * q]; K.part([x, y, z], P(k), P(k + 1), P(k + 2), '#ffffff', cell, [[0.5, 0.5], T(k), T(k + 1), T(k + 2)]); } };
+// a pressure gauge or meter: a rim, its face, and the stem it sits on
+export const dial = (K, cell, x, y, z, r = 0.06, c = G) => { front(K, x, y, z, (K) => K.lathe(0, 0, [[r * 0.94, 0], [r * 1.04, 0.004], [r * 1.04, r * 0.36], [r * 0.95, r * 0.42], [r * 0.9, r * 0.36]], c, { n: 16, cap: '' })); round(K, cell, x, y, z + r * 0.35, r * 0.93); };
+export const bolt = (K, x, y, z, r = 0.009) => front(K, x, y, z, (K) => K.lathe(0, 0, [[r, 0], [r, r * 0.7], [r * 0.7, r * 0.9]], S, { n: 6 }));
+// a glass screen, bulging, with a print on it
+export const crt = (K, cell, x, y, z, w, h, b = 0.012, n = 5) => { const P = (i, j) => { const u = i / n - 0.5, v = j / n - 0.5; return [x + u * w, y + v * h, z + b * (1 - 2 * u * u - 2 * v * v)]; }, N = (i, j) => { const u = i / n - 0.5, v = j / n - 0.5, q = [(4 * b * u) / w, (4 * b * v) / h, 1], l = Math.hypot(...q); return q.map((c) => c / l); }; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]]; K.part(...c.map((q) => P(...q)), '#ffffff', cell, c.map(([a, e]) => [a / n, 1 - e / n]), { n: c.map((q) => N(...q)), skin: 'glass' }); } };
+// a frame round a screen: four slanting faces from the case down to the glass
+export const bezel = (K, x, y, z, w, h, d, t, c) => { const O = [[-w / 2 - t, -h / 2 - t], [w / 2 + t, -h / 2 - t], [w / 2 + t, h / 2 + t], [-w / 2 - t, h / 2 + t]].map(([a, b]) => [x + a, y + b, z]), I = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([a, b]) => [x + a, y + b, z - d]); for (let i = 0; i < 4; i++) K.quad(O[i], O[(i + 1) % 4], I[(i + 1) % 4], I[i], c); };
+export const vents = (K, x0, x1, y, z, n, gap, c = '#101110', face = 'n') => small(K, () => { for (let i = 0; i < n; i++) K.box(x0, y + i * gap, z, x1, y + i * gap + gap * 0.45, z + 0.0015, c, face + 'wetb'); });
+export const flange = (K, y, r, n = 6) => { K.lathe(0, 0, [[r * 1.55, y], [r * 1.55, y + r * 0.28]], S, { n: 12, cap: 'tb' }); small(K, () => { for (let i = 0; i < n; i++) { const a = (i / n) * 2 * PI + 0.3; K.lathe(Math.cos(a) * r * 1.28, Math.sin(a) * r * 1.28, [[r * 0.15, y + r * 0.28], [r * 0.15, y + r * 0.42]], S, { n: 5 }); } }); };
+export const wheel = (K, r, t, c, spokes = 4, z = 0) => { hoop(K, 0, 0, z, r - t, t, c, { axis: 'z', n: 16, m: 5 }); for (let i = 0; i < spokes; i++) { const a = (i / spokes) * 2 * PI + 0.4; K.tube([[Math.cos(a) * r * 0.16, Math.sin(a) * r * 0.16, z - t * 0.6], [Math.cos(a) * (r - t), Math.sin(a) * (r - t), z]], t * 0.62, c, 4, true); } front(K, 0, 0, z - t * 1.6, (K) => K.lathe(0, 0, [[r * 0.2, 0], [r * 0.2, t * 2.2], [r * 0.12, t * 2.9]], c, { n: 10 })); };
+// a reel of tape or film: two flanges with three windows, the roll between them. It lies flat; full = how much is on it
+export const spool = (K, r, h, full, c = '#b4b2a8:metal', roll = '#33201a:pages') => { for (const y of [0, h]) { K.lathe(0, 0, [[r * 0.82, y], [r, y], [r, y], [r, y + 0.0012], [r, y + 0.0012], [r * 0.82, y + 0.0012]], c, { n: 20, cap: '' }); K.lathe(0, 0, [[r * 0.3, y], [r * 0.3, y + 0.0013]], c, { n: 12, cap: 'tb' }); for (let i = 0; i < 3; i++) K.tilt(0, y, 0, 0, (i * 2 * PI) / 3, 0, (K) => K.quad([-r * 0.13, 0.0012, r * 0.84], [r * 0.13, 0.0012, r * 0.84], [r * 0.16, 0.0012, r * 0.25], [-r * 0.16, 0.0012, r * 0.25], c)); } K.lathe(0, 0, [[r * full, 0.001], [r * full, h - 0.0005]], roll, { n: 20 }); K.lathe(0, 0, [[r * 0.09, h], [r * 0.09, h + 0.007], [r * 0.05, h + 0.009]], '#22221e', { n: 6 }); };
+export const turning = (rate, ...which) => (D, t) => { for (const i of which) D.parts[i].m.rotation.y = D.f.yaw - t * rate; };

@@ -1,0 +1,17 @@
+// A sheet of how somebody moves, step by step, from the side and from the front:  node tools/tests/gait.mjs out.jpg [walk|run|turn|stop|idle] [who] [root]
+import { chromium } from 'playwright-core';
+import { createServer } from 'vite';
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+const [out, what = 'walk', who = 'sara', base] = process.argv.slice(2), root = base ? base.replace(/\/?$/, '/') : fileURLToPath(new URL('../../', import.meta.url));
+const server = await createServer({ root, configFile: fs.existsSync(root + 'vite.config.js') ? root + 'vite.config.js' : false, server: { port: 6700 + (process.pid % 300), open: false, hmr: false }, logLevel: 'silent' }); await server.listen(); const url = server.resolvedUrls.local[0];
+const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--mute-audio', '--force_high_performance_gpu'] }), page = await browser.newPage({ viewport: { width: 1800, height: 1000 } }); page.on('pageerror', (e) => console.log('ERROR', e.message)); setTimeout(() => { console.log('STUCK'); process.exit(2); }, 60000).unref();
+await page.goto(url + '?models=people'); await page.waitForFunction(() => window.SHOWS, null, { timeout: 20000 });
+const shot = await page.evaluate(async ([what, who]) => {
+  const { Person } = await import('/src/people/people.js'), T = await import('/node_modules/.vite/deps/three.js').catch(() => import('three')), { Actor } = await import('/src/companion/actor.js');
+  const P = new Person(who, { pose: 'stand', held: true }); await P.ready; const r = P.rig, S = new T.Scene(), N = 12, W = 1800, H = 1000, w = W / N, h = H / 2; S.background = new T.Color('#4c4a46'); S.add(P.group);
+  const line = new T.GridHelper(40, 160, '#777', '#666'); S.add(line); const gl = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); gl.setSize(W, H); gl.setScissorTest(true);
+  const a = Object.create(Actor.prototype); void a; const cam = new T.OrthographicCamera(-0.62, 0.62, 1.95, -0.12, 0.1, 50); cam.top = cam.bottom + (1.24 * h) / w; const dt = 1 / 60, v = { walk: 1.35, run: 3.7, stop: 1.35, turn: 0, idle: 0 }[what], every = { walk: 6, run: 3, stop: 5, turn: 5, idle: 45 }[what]; let z = 0, yaw = 0, n = 0;
+  const Q = r.shuffle ? (sp) => r.walk(sp > 0.1, Math.max(0.3, Math.min(0.86, 0.26 + 0.18 * sp))) : (sp) => r.walk(sp > 0.12, sp > 2.6 ? 0.85 : 0.5); let sp = v; const step = () => { if (what === 'stop' && n > 0) sp = Math.max(0, sp - (r.shuffle ? 3 : 30) * dt); let d = 0; if (what === 'turn' && n > 0) { const was = yaw; yaw = r.shuffle ? Math.PI * 0.9 * (() => { const u = Math.min(1, tt / 0.95); return u * u * (3 - 2 * u); })() : Math.min(Math.PI * 0.9, yaw + 3.4 * dt); d = yaw - was; tt += dt; } if (d && r.shuffle) r.shuffle(d); else Q(sp); if (sp) { r.advance(sp * dt); z += sp * dt; } P.group.position.z = z; P.group.rotation.y = yaw; P.update(dt); }; let tt = 0;
+  for (let i = 0; i < 110; i++) step(); for (; n < N; n++) { for (let i = 0; i < every; i++) step(); if (n === 0 && what === 'stop') n = 0; for (const k of [0, 1]) { cam.position.set(k ? 0 : 10, 0, z + (k ? 10 : 0)); cam.lookAt(0, 0, z); cam.updateProjectionMatrix(); gl.setViewport(n * w, (1 - k) * h, w, h); gl.setScissor(n * w, (1 - k) * h, w, h); gl.render(S, cam); } } return gl.domElement.toDataURL('image/jpeg', 0.9);
+}, [what, who]); fs.writeFileSync(out, Buffer.from(shot.split(',')[1], 'base64')); await browser.close(); await server.close(); process.exit(0);

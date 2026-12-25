@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hotel Bellmont: voices and sounds to record</title>
+<style>
+:root{--paper:#f3ecdd;--sheet:#fbf7ec;--ink:#2a2019;--soft:#6d5d4e;--line:#d5c8b0;--wine:#7a1f2b;--done:#e4e6cf}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:980px;margin:0 auto;padding:32px 18px 80px}h1{font-size:30px;margin:0 0 6px;font-weight:normal}h2{font-size:24px;font-weight:normal;margin:44px 0 10px;border-bottom:2px solid var(--wine);padding-bottom:6px}
+h3{margin:0;font-size:20px;letter-spacing:.02em}p{margin:6px 0;max-width:72ch}ol{max-width:72ch;padding-left:22px}li{margin:5px 0}.soft{color:var(--soft)}
+nav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:9px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center;z-index:2}nav a{color:var(--wine)}
+button{font:inherit;font-size:15px;background:var(--wine);color:#fff;border:1px solid var(--wine);padding:7px 14px;border-radius:3px;cursor:pointer}button.two{background:none;color:var(--wine)}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #c59a4a;outline-offset:2px}
+section,h2{scroll-margin-top:56px}section{background:var(--sheet);border:1px solid var(--line);padding:16px 18px;margin:14px 0}section.ok{background:var(--done)}.head{display:flex;gap:12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px;align-items:center}
+code{font:14px/1.4 Consolas,monospace;background:#eadfc8;padding:1px 6px;border-radius:2px;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--wine);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}td{border-top:1px solid var(--line);padding:5px 8px 5px 0;vertical-align:top}td.n{color:var(--soft);white-space:nowrap;font-size:13px;padding-top:7px}td.h{color:var(--soft);font-style:italic;width:26%}.tag{color:var(--wine);font-size:13px}
+.s{display:grid;grid-template-columns:24px 190px 1fr auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:start}.s.ok{background:var(--done)}.s input{margin-top:6px;width:17px;height:17px}.s p{margin:0}.s small{color:var(--soft)}
+label{cursor:pointer}@media(max-width:680px){.s{grid-template-columns:24px 1fr auto}.s>div{grid-column:2/4}td.h{width:32%}}
+</style></head><body><main>
+<h1>Hotel Bellmont: voices and sounds to record</h1><p class="soft" id="sum"></p>
+<nav><a href="#how">How to do it</a><a href="#voices">Voices</a><a href="#sounds">Sounds</a><span class="soft" id="count"></span></nav>
+<h2 id="how">How to do it</h2>
+<ol><li>Start with a short voice, for example DUTY, and check that you can hear a clear silence between the lines. I cut the recording at those silences.</li>
+<li>Pick the model. The <b>v4</b> text has acting directions in square brackets, which v4 acts out instead of reading. The <b>v2</b> text is for Multilingual v2, with the same pause marks as in your last game and no directions. Don't mix the two texts.</li>
+<li>Copy the whole text of a character, generate it, and save it under the file name shown. Keep the order of the lines.</li>
+<li>Record everything clean. No radio, echo or telephone effect: the game adds those.</li>
+<li>If a long recording skips or swallows lines, use the smaller parts and save them as NAME_1, NAME_2 and so on.</li>
+<li>Extra takes are welcome: NAME_take2, NAME_take3.</li>
+<li>Put the files into <code>recording/finished/voices</code> and <code>recording/finished/sounds</code>. MP3 or WAV.</li></ol>
+<p>The tick boxes are for you. They stay on this computer, in this browser.</p>
+<h2 id="voices">Voices</h2><p>In the order of importance. Documents, signs and screens are read by the player, so nobody speaks them.</p><div id="v"></div>
+<h2 id="sounds">Sounds</h2><p>Each line is one file. Where several steps, clicks or cracks are asked for, they belong in one recording with silence between them. "Loop" means: switch looping on.</p><div id="s"></div>
+</main><script>
+/*DATA*/
+const $=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x.startsWith('on')?e[x]=a[x]:x==='cls'?e.className=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
+const store=(()=>{try{localStorage.getItem('x');return localStorage}catch{return{getItem(){return null},setItem(){}}}})(),done=new Set(JSON.parse(store.getItem('bellmont-rec')||'[]'));
+const count=()=>{const v=DATA.all.filter(c=>done.has('v:'+c.file)).length,s=DATA.sounds.filter(c=>done.has('s:'+c.name)).length;document.getElementById('count').textContent=`${v} of ${DATA.all.length} voices, ${s} of ${DATA.sounds.length} sounds done`};
+const tick=(id,box,name)=>{const i=$('input',{type:'checkbox','aria-label':'Done: '+name});i.checked=done.has(id);box.classList.toggle('ok',i.checked);i.onchange=()=>{i.checked?done.add(id):done.delete(id);store.setItem('bellmont-rec',JSON.stringify([...done]));box.classList.toggle('ok',i.checked);count()};return i};
+const copy=(label,text,cls='')=>$('button',{cls,onclick:async e=>{const b=e.target;try{await navigator.clipboard.writeText(text)}catch{const a=$('textarea');a.value=text;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='Copied';setTimeout(()=>b.textContent=label,1200)}},label);
+document.getElementById('sum').textContent=`${DATA.sum.lines} spoken lines for ${DATA.sum.voices-1} voices, one extra file with Daniel's breathing, and ${DATA.sum.sounds} sounds. All voices together: about ${DATA.sum.v4.toLocaleString('en')} characters for v4, ${DATA.sum.v2.toLocaleString('en')} for v2.`;
+for(const c of DATA.all){const box=$('section',{id:c.file});const t=tick('v:'+c.file,box,c.file);
+ box.append($('div',{cls:'head'},$('h3',{},c.file),$('label',{},t,' recorded')),$('p',{},`${c.ru}. ${c.who}. ${c.lines.length} ${c.lines.length>1?'lines':'line'}.`),$('p',{},'Voice: '+c.voice),$('p',{cls:'soft'},c.note),$('p',{},'Save as ',$('code',{},c.file+'.mp3')));
+ const r=$('div',{cls:'row'});c.t4.forEach(x=>r.append(copy('Copy v4 text',x)));c.t2.forEach((x,i)=>r.append(copy('Copy v2 text'+(c.t2.length>1?' '+(i+1):''),x,'two')));r.append(copy('Copy voice description',c.voice,'two'));box.append(r);
+ if(c.small.length){const d=$('details',{},$('summary',{},'The v4 text in smaller parts')),q=$('div',{cls:'row'});c.small.forEach((x,i)=>q.append(copy('Part '+(i+1),x,'two')));d.append(q);box.append(d)}
+ const tb=$('table');c.lines.forEach((l,i)=>{const td=$('td',{lang:'ru'},l.text);if(l.fake)td.append($('span',{cls:'tag'},'  the creature'));if(l.isNew)td.append($('span',{cls:'tag'},'  new line, please check'));tb.append($('tr',{},$('td',{cls:'n'},`${i+1}.`),$('td',{cls:'n'},/^\d/.test(l.at)?'scene '+l.at:l.at),td,$('td',{cls:'h'},l.how)))});box.append($('details',{},$('summary',{},'Read all lines'),tb));document.getElementById('v').append(box)}
+for(const g of DATA.groups){const box=$('section',{},$('h3',{},g));for(const s of DATA.sounds.filter(x=>x.g===g)){const r=$('div',{cls:'s'});r.append(tick('s:'+s.name,r,s.name),$('div',{},$('code',{},s.name+'.mp3'),$('br'),$('small',{},`${s.sec} s${s.loop?', loop':''}`)),$('div',{},$('p',{},s.prompt+'.'),$('small',{},s.where)),copy('Copy',s.prompt+'.','two'));box.append(r)}document.getElementById('s').append(box)}count();
+</script></body></html>

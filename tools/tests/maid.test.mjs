@@ -1,0 +1,22 @@
+// The Maid and the noises nobody makes (the owner's wish, 25 Dec 2026), without a picture.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Pilot } from './pilot.mjs';
+import { maid } from '../../src/creatures/maid.js';
+import { LIST } from '../../src/creatures/noises.js';
+import { clear } from '../../src/creatures/places.js';
+import { NOISES } from '../../src/data/tuning.js';
+import * as S from '../../src/audio/sounds.js';
+
+const world = (area, seed = 3) => { const w = new Pilot('4.1', seed), X = w.D.director, O = X.others, M = X.mind; M.think = () => {}; O.think = () => {}; const R = w.H.layout.areas.get(area).rooms.find((q) => q.corridor && !q.safe), c = R.cells[Math.floor(R.cells.length / 2)]; w.H.place({ x: (c.x0 + c.x1) / 2, y: c.y, z: (c.z0 + c.z1) / 2, yaw: 0 }); w.run(1.5); return { w, X, O, M }; };
+// she weeps somewhere, and he stands d metres before her
+const meet = (area, ds, seed) => { const { w, X, O, M } = world(area, seed); w.D.body.on = false; O.start('maid', maid(O)); w.run(1); const A = O.maid, p = A.pos; assert.ok(A.shown, 'she stands at a wall'); for (const d of ds) for (let i = 0; i < 40; i++) { const x = p.x + Math.cos(i * 0.157) * d, z = p.z + Math.sin(i * 0.157) * d, q = w.H.layout.cellAt(x, p.y + 0.1, z, [area]); if (q && !q.room.safe && clear(M, x, p.y, z, 0.3) && !w.G.world.rayBlocked({ x, y: p.y + 1.6, z }, { x: p.x, y: p.y + 1.3, z: p.z })) { w.P.pos.set(x, p.y, z); w.look(p.x, p.y + 1.3, p.z); w.run(0.5); return { w, X, O, M, A }; } } throw new Error('nowhere to stand before her'); };
+const until = (w, O, sec) => { let t = 0; for (; t < sec && O.act; t += w.dt) { w.look(O.maid.pos.x, O.maid.pos.y + 1, O.maid.pos.z); w.step(); } return t; };
+
+test('the Maid: in the dark, and from far enough, she only weeps', () => { const { w, O, A } = meet('f4', [6, 5]); const p0 = A.pos.clone(); w.run(15); assert.ok(O.act && A.shown, 'she is still there'); assert.ok(A.pos.distanceTo(p0) < 0.05); assert.equal(w.D.body.wound, 0); });
+test('the Maid: the flashlight on her, and she comes', () => { const { w, O } = meet('f5', [6, 5]); w.D.body.on = true; const t = until(w, O, 14); assert.ok(!O.act, 'it is over'); assert.ok(t > 1, 'not in the same moment'); assert.ok(w.D.body.wound <= 1, 'one wound at most'); });
+test('the Maid: light off again in time, and she goes on weeping', () => { const { w, O, A } = meet('f7', [6, 5]); w.D.body.on = true; w.run(0.35); w.D.body.on = false; w.run(4); assert.ok(O.act && A.shown && A.mode === 'wall', `mode ${A.mode}`); assert.equal(w.D.body.wound, 0); });
+test('every noise has a place on every floor where it may sound, and a sound that exists', async () => {
+  await import('../../public/assets/audio/voice/index.js'); const own = globalThis.HB_VOICE.sounds, seen = {}; for (const a of ['f3', 'f9']) { const { w, X, M } = world(a), play = X.play; const keys = new Set(); X.play = function (k, o) { keys.add(k); const p = o?.pos; if (p && typeof p !== 'function') assert.ok([p.x, p.y, p.z].every(Number.isFinite), k); return play.call(this, k, o); }; const rooms = w.H.layout.areas.get(a).rooms.filter((R) => !R.safe && (R.corridor || R.kind === 'room')); for (let i = 0; i < 9; i++) { const c = rooms[Math.floor((i / 9) * rooms.length)].cells[0]; w.H.place({ x: (c.x0 + c.x1) / 2, y: c.y, z: (c.z0 + c.z1) / 2, yaw: i }); w.run(0.3); for (const [k, q] of Object.entries(LIST)) { M.spot = null; if (q.ok(M)) { seen[k] = 1; q.go(M); } } w.run(4); } for (const k of keys) assert.ok(S.has(k) || own[k], `no sound ${k}`); assert.equal(M.small.length, 0, 'nothing is left over'); }
+  const never = Object.keys(LIST).filter((k) => !seen[k] && !['slam', 'self'].includes(k)); assert.deepEqual(never, []); assert.ok(Object.keys(LIST).length >= 30); });
+test('noises: often, never the same twice in a row, and none where he is safe', () => { const { w, M } = world('f4'), N = M.noises; N.at = null; N.log.length = 0; w.run(300); assert.ok(N.log.length >= 8 && N.log.length <= 26, `${N.log.length} in five minutes`); N.log.forEach((k, i) => assert.ok(!N.log.slice(Math.max(0, i - 5), i).includes(k), `${k} again`)); assert.ok(NOISES.every.every(([a, b]) => a >= 8 && b > a)); const R = [...w.H.layout.rooms.values()].find((q) => q.safe && q.area === 'f5') ?? [...w.H.layout.rooms.values()].find((q) => q.safe), c = R.cells[0]; w.H.place({ x: (c.x0 + c.x1) / 2, y: c.y, z: (c.z0 + c.z1) / 2, yaw: 0 }); w.run(1); const n = N.n; w.run(70); assert.equal(N.n, n, 'quiet in ' + R.id); });
