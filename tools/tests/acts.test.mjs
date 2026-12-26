@@ -22,7 +22,7 @@ function start(scene, ring = 1, { calm = null, seed = 5 } = {}) {
 const ran = (T, id) => (T.X.used[id] ?? 0) < 9e8 && (T.X.used[id] ?? 0) > 0;
 
 if (on('hand')) test('each of the things can be started by hand, wherever he is, and a save in the middle of it can be loaded', () => {
-  const T = start('f3', 7), { X, G } = T; assert.equal(X.list.length, EVENTS.length + 8 + 5 + 17); const bad = [];
+  const T = start('f3', 7), { X, G } = T; assert.equal(X.list.length, EVENTS.length + 8 + 5 + 18); const bad = [];
   for (const q of X.list) { const n = X.used[q.id] ?? 0; let r; try { r = X.start(q.id); T.wait(q.id === 'EV-15' ? 1 : 0.6); const s = JSON.parse(JSON.stringify({ world: G.hotel.snapshot(), player: G.player.snapshot(), me: G.me.snapshot() })); if (/здесь не выйдет/.test(r)) bad.push(q.id + ': ' + r); if (/^(EV|MAP|SAFE)/.test(q.id) && !(X.used[q.id] > n)) bad.push(q.id + ' is not counted'); T.wait(2); X.end(); if (G.me.sat) G.me.up(); if (s.world.lifts.S.area === 'fx') bad.push(q.id + ': saved on a floor that is not there'); if (q.id === 'EV-1' || q.id === 'MAP-6') { G.me.restore(s.me); G.hotel.restore(s.world, s.player); T.wait(0.3); if (!G.hotel.cell) bad.push(q.id + ': he stands nowhere after loading'); } } catch (e) { bad.push(`${q.id}: ${e.stack.split('\n').slice(0, 3).join(' ')}`); } }
   assert.deepEqual(bad, []);
 });

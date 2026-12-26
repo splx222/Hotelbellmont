@@ -639,3 +639,13 @@ Four simulated evenings: 15 to 18 scares each, before 33 to 38, and 62 to 74 bef
 - `tuning.js`, MIND: frights every 420 to 840 s, those that answer to what he does every 650 to 1300 s, four minutes of peace after any scare. Glimpses, the Duty and the Maid are rarer, too.
 - **A bug that made them too frequent:** after a scare the clock for the next one kept the 20 s it had been given at its start, so only the peace after a scare held it back (`mind.js`, scare).
 - **Meetings come first** (`mind.js`, meeting). When one is due, the small frights wait up to five minutes for it. Otherwise they always came before it and some evenings had none. Now three or four an evening.
+
+- **Whole test run on the uploaded version** (8c0328b): both complete evenings, careful and hasty, reach the last screen. Four random ones, floors in any order, phones and talks ignored, reach the old lift on floor 11, which is as far as that test goes. Two checks were out of date and are corrected: the number of field notes (one was added), and the reference pictures, which were older than the light through doors.
+
+## 25 December 2026: shut in the last lift
+
+The owner got into the old lift after the chase, pressed 1 himself, and stood behind shut doors on floor 1 for ever. Scene 7.1 holds the doors and waited for a lift that stood still, while the button had already sent it past the third floor. No test had pressed a button there: they all waited, as the scene expects.
+
+- During 7.1 and 7.1a the scene steers the lift, also when it is moving already, and the buttons only click (`lifts.js`, `deaf`; `finale.js`).
+- A save made in the lift that stood shut goes on from the start of the ride.
+- `tools/tests/lastride.test.mjs`: six ways of pressing buttons, and saves from five moments of the ride. Both tests fail with the old code.

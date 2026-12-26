@@ -64,7 +64,7 @@ export class Daniel {
   // what a lift's button still wants, or null
   stop(id, area) { const need = STOPS[id]?.[area]; return !this.free && need && !this.has(need) ? need : null; }
   call(l, s) { return this.lift(l, s); }
-  lift(l, s) { const need = this.stop(l.id, s.area); if (need) { this.tried(need); this.G.audio.play?.('click', { vol: 0.3 }); this.say(NOLIFT[need === 'keys-seven' && this.taken.has('keys-desk') ? 'other keys' : need], 3.4); return false; } this.noise.make(NOISE.handle, null, 0.8); if (this.director.rode(l, s)) return true; l.go(s); return true; }
+  lift(l, s) { const need = this.stop(l.id, s.area); if (need) { this.tried(need); this.G.audio.play?.('click', { vol: 0.3 }); this.say(NOLIFT[need === 'keys-seven' && this.taken.has('keys-desk') ? 'other keys' : need], 3.4); return false; } this.noise.make(NOISE.handle, null, 0.8); if (l.deaf) { this.G.audio.play?.('click', { vol: 0.3 }); return false; } if (this.director.rode(l, s)) return true; l.go(s); return true; }
   // ---------------- things that react ----------------
   // is it a job that takes time, not a touch?
   long(d) { if (this.free) return false; const R = this.repairOf(d); return !!(R && !this.facts.has(R[0]) && R[1].steps[this.step[R[0]] ?? 0]) || (d.kind === 'grille' && !d.state); }

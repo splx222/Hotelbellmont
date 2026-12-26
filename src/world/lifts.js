@@ -75,8 +75,8 @@ export class Lift {
   place() { this.group.position.y = this.y; this.ground.y = this.y; for (const { B, y0, y1 } of this.parts) { B.minY = this.y + y0; B.maxY = this.y + y1; } }
   holds(p, m = 0) { return Math.abs(p.x - this.x) < IN - m && Math.abs(p.z - this.z) < IN - m && p.y > this.y - 0.6 && p.y < this.y + HIGH; }
   doorway(p) { const [x, z] = this.out(0, 1.1); return Math.abs(p.x - x) < 0.75 && Math.abs(p.z - z) < 0.75 && Math.abs(p.y - this.y) < 1; }
-  go(stop) { // from a button in the cabin or beside the door
-    if (this.state === 'idle' && stop === this.at) { this.want = 1; return; } if (this.state !== 'idle') { this.queue = stop; return; } this.target = stop; this.state = 'closing'; this.want = 0; const b = this.buttons.find((q) => q.stop === (stop.real ?? stop)); if (b) this.mark.position.set(b.p[0] + 0.001, b.p[1], b.p[2]); this.mark.visible = !!b;
+  go(stop, own) { // from a button in the cabin or beside the door; own: a scene sends it, and while one does, the buttons do nothing (deaf)
+    if (this.deaf && !own) return; if (own) { this.queue = null; if (this.state === 'closing' || this.state === 'ride') { this.target = stop; return; } } if (this.state === 'idle' && stop === this.at) { this.want = 1; return; } if (this.state !== 'idle') { this.queue = stop; return; } this.target = stop; this.state = 'closing'; this.want = 0; const b = this.buttons.find((q) => q.stop === (stop.real ?? stop)); if (b) this.mark.position.set(b.p[0] + 0.001, b.p[1], b.p[2]); this.mark.visible = !!b;
   }
   update(dt, G, hotel) {
     const P = G.player, riding = this.holds(P.pos), W = this.wing_, slide = () => { if (this.was !== this.open) { this.was = this.open; W.set(smooth(this.open)); } if (this.open === this.want && W.still) return; const there = W.to(this.want, dt, LIFTS.doors * 1.1, { land: 0.3, spring: this.want ? 0 : -0.006 }); this.was = this.open = there ? this.want : unsmooth(W.x); this.slide(); };
